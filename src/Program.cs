@@ -9,6 +9,7 @@ internal static class Program
     static void Main(string[] args)
     {
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        var previewTest=Array.IndexOf(args,"--preview-self-test");if(previewTest>=0&&previewTest+1<args.Length){PreviewTests.Start(args[previewTest+1]);return;}
         var allTest=Array.IndexOf(args,"--all-mailbox-self-test");if(allTest>=0&&allTest+1<args.Length){Directory.CreateDirectory(args[allTest+1]);try{AllMailboxTests.Run(args[allTest+1]).GetAwaiter().GetResult();}catch(Exception ex){File.WriteAllText(Path.Combine(args[allTest+1],"error.txt"),ex.ToString());Environment.ExitCode=1;}return;}
         var polish=Array.IndexOf(args,"--polish-self-test");if(polish>=0&&polish+1<args.Length){PolishTests.Start(args[polish+1]);return;}
         var passwordTestArg=Array.IndexOf(args,"--password-self-test");if(passwordTestArg>=0&&passwordTestArg+1<args.Length){try{PasswordTests.Run(args[passwordTestArg+1]);}catch(Exception ex){Directory.CreateDirectory(args[passwordTestArg+1]);File.WriteAllText(Path.Combine(args[passwordTestArg+1],"error.txt"),ex.ToString());Environment.ExitCode=1;}return;}

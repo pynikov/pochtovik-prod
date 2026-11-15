@@ -1,4 +1,4 @@
-﻿using MimeKit;
+using MimeKit;
 
 namespace MailArchive;
 
@@ -27,7 +27,7 @@ public sealed partial class MainForm
         var ruleMenu=new ToolStripMenuItem("Автоперемещение по этому письму");mailMenu.Items.Add(ruleMenu);foreach(var kind in new[]{"sender","subject","contains"}){var title=kind switch{"sender"=>"По email отправителя…","subject"=>"По точной теме…",_=>"По части темы…"};Item(ruleMenu.DropDownItems,title,()=>CreateRule(kind));}
         grid.Columns.Add(new DataGridViewTextBoxColumn{Name="Favorite",HeaderText="★",Width=30,MinimumWidth=30,ReadOnly=true,SortMode=DataGridViewColumnSortMode.NotSortable,DefaultCellStyle=new(){Alignment=DataGridViewContentAlignment.MiddleCenter,ForeColor=Color.DarkGoldenrod,Padding=Padding.Empty}});grid.Columns["Favorite"]!.DisplayIndex=2;grid.Columns.Add(new DataGridViewTextBoxColumn{Name="Tags",HeaderText="Теги",Width=120,ReadOnly=true});
         grid.CellDoubleClick+=async(_,e)=>{if(e.RowIndex>=0&&e.ColumnIndex>=0&&grid.Columns[e.ColumnIndex]?.Name=="Favorite")await ChangeMarks(favorite:!(SelectedMailRow()?.Favorite??false));};
-        preview.Controls.Remove(body);plainTab.Controls.Add(body);htmlTab.Controls.Add(htmlView);contentTabs.TabPages.AddRange([plainTab,htmlTab]);preview.Controls.Add(contentTabs);contentTabs.BringToFront();contentTabs.SelectedIndexChanged+=async(_,_)=>{if(contentTabs.SelectedTab==htmlTab&&current!=null)await ShowHtml(current);};
+        preview.Controls.Remove(body);plainTab.Controls.Add(body);htmlTab.Controls.Add(htmlView);contentTabs.TabPages.AddRange([plainTab,htmlTab]);contentTabs.SelectedTab=htmlTab;preview.Controls.Add(contentTabs);contentTabs.BringToFront();contentTabs.SelectedIndexChanged+=async(_,_)=>{if(contentTabs.SelectedTab==htmlTab&&current!=null)await ShowHtml(current);};
         var reply=Button("Ответить");reply.Width=100;reply.Click+=(_,_)=>Reply(false);readerActions.Controls.Add(reply);FormClosed+=(_,_)=>clientMenu.Dispose();
     }
     Account? SelectedAccount()=>store.Accounts().FirstOrDefault(a=>a.Id==selectedAccount);
@@ -41,7 +41,7 @@ public sealed partial class MainForm
     }
     async Task ShowHtml(MailDetail detail)
     {
-        var id=htmlMessageId=detail.Id;try{var html=await Task.Run(()=>{using var message=MimeMessage.Load(detail.RawPath);return message.HtmlBody??"<pre>"+System.Net.WebUtility.HtmlEncode(message.TextBody??detail.Body)+"</pre>";});if(current?.Id==id&&htmlMessageId==id&&!IsDisposed)await htmlView.ShowHtml(html);}catch{if(current?.Id==id)await htmlView.ShowHtml("<p>Не удалось прочитать HTML. Откройте вкладку «Текст».</p>");}
+        var id=htmlMessageId=detail.Id;try{var html=await Task.Run(()=>{using var message=MimeMessage.Load(detail.RawPath);return SafeMailHtml.FromMessage(message,detail.Body);});if(current?.Id==id&&htmlMessageId==id&&!IsDisposed)await htmlView.ShowHtml(html);}catch{if(current?.Id==id)await htmlView.ShowHtml("<p>Не удалось прочитать HTML. Откройте вкладку «Текст».</p>");}
     }
     void AddColors(ToolStripMenuItem menu,Action<string> choose)
     {

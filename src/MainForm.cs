@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text.Json;
 
 namespace MailArchive;
@@ -151,18 +151,26 @@ public sealed partial class MainForm :AppForm
             if(e.Node.Tag is Account||e.Node.Tag==null){e.Graphics.DrawRectangle(pen,x,y,13,10);e.Graphics.DrawLine(pen,x,y,x+6,y+5);e.Graphics.DrawLine(pen,x+6,y+5,x+13,y);}
             else{e.Graphics.DrawRectangle(pen,x,y+3,13,8);e.Graphics.DrawLine(pen,x,y+3,x,y);e.Graphics.DrawLine(pen,x,y,x+6,y);e.Graphics.DrawLine(pen,x+6,y,x+8,y+3);}
         }
-        using var font=new Font("Segoe UI",9.25f,e.Node.Tag is Account||e.Node.Tag==null?FontStyle.Bold:FontStyle.Regular);
-        TextRenderer.DrawText(e.Graphics,e.Node.Text,font,new Rectangle(x+23,e.Bounds.Y,Math.Max(1,tree.Width-x-28),tree.ItemHeight-2),selected?Palette.Accent:Palette.Ink,TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.EndEllipsis);
+        var unread=e.Node.Tag is Folder folder?folder.Unread:0;
+        var badge=unread>0?unread.ToString("N0"):"";
+        var badgeWidth=unread>0?TextRenderer.MeasureText(badge,unreadFont).Width+12:0;
+        TextRenderer.DrawText(e.Graphics,e.Node.Text,tree.Font,new Rectangle(x+23,e.Bounds.Y,Math.Max(1,tree.Width-x-28-badgeWidth),tree.ItemHeight-2),selected?Palette.Accent:Palette.Ink,TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.EndEllipsis);
+        if(unread>0)TextRenderer.DrawText(e.Graphics,badge,unreadFont,new Rectangle(tree.ClientSize.Width-badgeWidth-6,e.Bounds.Y,badgeWidth,tree.ItemHeight-2),Palette.Accent,TextFormatFlags.VerticalCenter|TextFormatFlags.Right|TextFormatFlags.SingleLine);
     }
     void QueueSearch(){ClearMarks();debounce.Stop();debounce.Start();}
     async Task Search()
     {
         var version=++searchVersion;
-        var f=new SearchFilter(selectedAccount,selectedFolder,search.Text,sender.Text,subject.Text,attachments.Checked,from.Checked?from.Value.Date:null,to.Checked?to.Value.Date:null,exactSenderAddress!=null&&sender.Text.Equals(exactSenderAddress,StringComparison.OrdinalIgnoreCase),favoritesOnly,tagFilter,colorFilter);
+        var f=CurrentFilter();
         if(f.From>f.To){status.Text="Дата «С» должна быть раньше даты «По».";return;}
         try
         {
             var requestedPage=page;var result=await Task.Run(()=>store.Search(f,requestedPage)); if(version!=searchVersion||IsDisposed)return;
+            if(requestedPage>0&&result.Rows.Count==0)
+            {
+                page=(int)Math.Max(0,(result.Count-1)/150);requestedPage=page;
+                result=await Task.Run(()=>store.Search(f,requestedPage));if(version!=searchVersion||IsDisposed)return;
+            }
             count=result.Count;updatingMarks=true;try{grid.Rows.Clear();foreach(var r in result.Rows){var i=grid.Rows.Add(r.HasAttachments?"📎":"",DisplaySender(r.Sender),r.Subject,FormatDate(r.Date),r.Account,r.Folder,marked.Contains(r.Id),r.IsRead?"":"●",r.Favorite?"★":"☆",r.Tags);grid.Rows[i].Tag=r;PaintReadState(grid.Rows[i],r);PaintClientMarks(grid.Rows[i],r);grid.Rows[i].Cells[1].ToolTipText=r.Sender;grid.Rows[i].Cells[2].ToolTipText=r.Account+" / "+r.Folder+" · "+FormatDate(r.Date);}}finally{updatingMarks=false;}UpdateSelectionBar();
             pageLabel.Text=$"{page+1} / {Math.Max(1,(count+149)/150)}";previous.Enabled=page>0;next.Enabled=(page+1)*150<count;
             if(operation==null)status.Text=$"Найдено: {count:N0} писем · {(selectedFolder.HasValue?"Выбранная папка":selectedAccount.HasValue?"Выбранный ящик":"Все ящики")}";
@@ -173,9 +181,12 @@ public sealed partial class MainForm :AppForm
     }
     void ReloadTree()
     {
+        string NodeKey(TreeNode node)=>node.Tag switch{Folder f=>"f:"+f.Id,Account a=>"a:"+a.Id,_=>"all"};
+        IEnumerable<TreeNode> Descendants(TreeNodeCollection nodes){foreach(TreeNode node in nodes){yield return node;foreach(var child in Descendants(node.Nodes))yield return child;}}
+        var expanded=Descendants(tree.Nodes).Where(n=>n.IsExpanded).Select(NodeKey).ToHashSet();var hadTree=tree.Nodes.Count>0;
         loadingTree=true;tree.BeginUpdate();try
         {
-            tree.Nodes.Clear(); var all=new TreeNode("Все письма");tree.Nodes.Add(all);var folders=store.Folders(); TreeNode selection=all;
+            tree.Nodes.Clear();tree.ShowNodeToolTips=true;var all=new TreeNode("Вся почта · входящие"){ToolTipText="Входящие всех ящиков. Общие количества — в скобках; непрочитанные — жирным справа."};tree.Nodes.Add(all);var folders=store.Folders(); TreeNode selection=all;
             foreach(var account in store.Accounts())
             {
                 var af=folders.Where(f=>f.AccountId==account.Id).ToList();var root=new TreeNode($"{account.Name}  ({af.Sum(f=>f.Count):N0})"){Tag=account};tree.Nodes.Add(root);if(selectedAccount==account.Id&&!selectedFolder.HasValue)selection=root;
@@ -184,9 +195,10 @@ public sealed partial class MainForm :AppForm
                 {
                     var parts=string.IsNullOrEmpty(folder.Separator)||folder.Separator=="\0"?new[]{folder.Path}:folder.Path.Split(folder.Separator,StringSplitOptions.None);string key="";var parent=root;
                     foreach(var part in parts) {key+=folder.Separator+part;if(!nodes.TryGetValue(key,out var node)){node=new TreeNode(part){Tag=account};parent.Nodes.Add(node);nodes[key]=node;}parent=node;}
-                    parent.Text=(string.IsNullOrEmpty(folder.DisplayName)?parts.Last():folder.DisplayName)+$"  ({folder.Count:N0})";parent.Tag=folder;if(selectedFolder==folder.Id)selection=parent;
+                    parent.Text=(string.IsNullOrEmpty(folder.DisplayName)?parts.Last():folder.DisplayName)+$"  ({folder.Count:N0})";parent.ToolTipText=$"Всего: {folder.Count:N0}. Непрочитанных: {folder.Unread:N0}.";parent.Tag=folder;if(selectedFolder==folder.Id)selection=parent;
                 }
-                root.Expand();
+                if(!hadTree||expanded.Contains(NodeKey(root)))root.Expand();
+                foreach(var node in Descendants(root.Nodes))if(expanded.Contains(NodeKey(node)))node.Expand();
             }
             tree.SelectedNode=selection;selection.EnsureVisible();
         }
@@ -279,7 +291,7 @@ public sealed partial class MainForm :AppForm
     {
         search.Clear();subject.Clear();attachments.Checked=false;from.Checked=to.Checked=false;sender.Text=address;exactSenderAddress=address;page=0;showingMessage=false;LayoutReader();QueueSearch();
     }
-    SearchFilter CurrentFilter()=>new(selectedAccount,selectedFolder,search.Text,sender.Text,subject.Text,attachments.Checked,from.Checked?from.Value.Date:null,to.Checked?to.Value.Date:null,exactSenderAddress!=null&&sender.Text.Equals(exactSenderAddress,StringComparison.OrdinalIgnoreCase),favoritesOnly,tagFilter,colorFilter);
+    SearchFilter CurrentFilter()=>new(selectedAccount,selectedFolder,search.Text,sender.Text,subject.Text,attachments.Checked,from.Checked?from.Value.Date:null,to.Checked?to.Value.Date:null,exactSenderAddress!=null&&sender.Text.Equals(exactSenderAddress,StringComparison.OrdinalIgnoreCase),favoritesOnly,tagFilter,colorFilter,!selectedAccount.HasValue&&!selectedFolder.HasValue);
     long[] ActionIds()=>marked.Count>0?marked.ToArray():grid.SelectedRows.Cast<DataGridViewRow>().Select(r=>r.Tag).OfType<MailRow>().Select(r=>r.Id).Distinct().ToArray();
     void UpdateSelectionBar(){selectionCount.Text=$"Отмечено: {marked.Count:N0}";selectionBar.SuspendLayout();try{foreach(var control in selectionOnly)control.Visible=marked.Count>0;}finally{selectionBar.ResumeLayout(true);}grid.InvalidateColumn(grid.Columns["Marked"]!.Index);}
     void ClearMarks(){selectionVersion++;marked.Clear();if(grid.Columns.Contains("Marked")){updatingMarks=true;try{foreach(DataGridViewRow row in grid.Rows)row.Cells["Marked"].Value=false;}finally{updatingMarks=false;}UpdateSelectionBar();}}
@@ -353,7 +365,7 @@ public sealed partial class MainForm :AppForm
         }
         catch(Exception ex){ShowError(ex);}
         finally{operation.Dispose();operation=null;readButton.Enabled=unreadButton.Enabled=readAllButton.Enabled=syncButton.Enabled=importButton.Enabled=addButton.Enabled=editButton.Enabled=manageButton.Enabled=syncOptionsButton.Enabled=true;}
-        if(refresh)await Search();status.Text=$"{(isRead?"Помечено прочитанными":"Помечено непрочитанными")}: {changed:N0}.";
+        ReloadTree();if(refresh)await Search();status.Text=$"{(isRead?"Помечено прочитанными":"Помечено непрочитанными")}: {changed:N0}.";
     }
     void Try(Action action){try{action();}catch(Exception ex){ShowError(ex);}}
     void ShowError(Exception ex){dialogs.Message(this,ex.Message);}

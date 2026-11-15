@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.Sqlite;
+using Microsoft.Data.Sqlite;
 using MimeKit;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -100,8 +100,8 @@ public sealed partial class ArchiveStore : IDisposable
     }
     public List<Folder> Folders(bool includeHidden=false)
     {
-        using var db = Open(); using var cmd = db.CreateCommand(); cmd.CommandText = "SELECT f.id,f.account_id,f.path,f.separator,COALESCE(c.n,0),f.display_name,f.is_local FROM folders f LEFT JOIN (SELECT COALESCE(l.folder_id,m.folder_id) AS fid,COUNT(*) AS n FROM messages m LEFT JOIN message_locations l ON l.message_id=m.id GROUP BY fid) c ON c.fid=f.id"+(includeHidden?"":" WHERE f.hidden=0")+" ORDER BY f.path COLLATE NOCASE";
-        using var r = cmd.ExecuteReader(); var list = new List<Folder>(); while(r.Read()) list.Add(new(r.GetInt64(0),r.GetInt64(1),r.GetString(2),r.GetString(3),r.GetInt64(4),r.GetString(5),r.GetBoolean(6))); return list;
+        using var db = Open(); using var cmd = db.CreateCommand(); cmd.CommandText = "SELECT f.id,f.account_id,f.path,f.separator,COALESCE(c.n,0),f.display_name,f.is_local,COALESCE(c.unread,0) FROM folders f LEFT JOIN (SELECT COALESCE(l.folder_id,m.folder_id) AS fid,COUNT(*) AS n,SUM(CASE WHEN COALESCE(s.is_read,0)=0 THEN 1 ELSE 0 END) AS unread FROM messages m LEFT JOIN message_locations l ON l.message_id=m.id LEFT JOIN message_states s ON s.message_id=m.id GROUP BY fid) c ON c.fid=f.id"+(includeHidden?"":" WHERE f.hidden=0")+" ORDER BY f.path COLLATE NOCASE";
+        using var r = cmd.ExecuteReader(); var list = new List<Folder>(); while(r.Read()) list.Add(new(r.GetInt64(0),r.GetInt64(1),r.GetString(2),r.GetString(3),r.GetInt64(4),r.GetString(5),r.GetBoolean(6),r.GetInt64(7))); return list;
     }
     public void RenameFolder(long id,string name)
     {
@@ -181,6 +181,11 @@ public sealed partial class ArchiveStore : IDisposable
         }
         Walk(document.DocumentNode);return output.ToString();
     }
+    internal static bool IsInboxFolder(string path,string separator)
+    {
+        var name=string.IsNullOrEmpty(separator)||separator=="\0"?path:path.Split(separator,StringSplitOptions.None).Last();
+        return name.Equals("INBOX",StringComparison.OrdinalIgnoreCase)||name.Equals("Входящие",StringComparison.OrdinalIgnoreCase);
+    }
     public SearchResult Search(SearchFilter f,int page,int pageSize=150)
     {
         using var db=MailboxFiles.TryOpenForSearch(this,f.AccountId)??Open(); using var cmd=db.CreateCommand(); var where=new List<string>();
@@ -188,6 +193,11 @@ public sealed partial class ArchiveStore : IDisposable
         if(f.AccountId.HasValue) Add("m.account_id=$a","$a",f.AccountId.Value);
         if(f.FolderId.HasValue) Add("((m.folder_id=$f AND NOT EXISTS(SELECT 1 FROM message_locations l WHERE l.message_id=m.id)) OR m.id IN(SELECT message_id FROM message_locations WHERE folder_id=$f))","$f",f.FolderId.Value);
         else where.Add("NOT EXISTS(SELECT 1 FROM message_locations l JOIN folders t ON t.id=l.folder_id WHERE l.message_id=m.id AND t.is_local=1 AND t.path='@local/trash')");
+        if(f.InboxOnly)
+        {
+            db.CreateFunction<string,string,bool>("is_inbox",IsInboxFolder,isDeterministic:true);
+            where.Add("EXISTS(SELECT 1 FROM folders inbox WHERE inbox.id=COALESCE((SELECT folder_id FROM message_locations WHERE message_id=m.id),m.folder_id) AND inbox.hidden=0 AND is_inbox(inbox.path,inbox.separator)=1)");
+        }
         var tokens=Regex.Matches(f.Query,@"[\p{L}\p{N}_]+").Select(m=>"\""+m.Value+"\"*").ToArray();
         if(tokens.Length>0) Add("m.id IN (SELECT rowid FROM mail_fts WHERE mail_fts MATCH $q)","$q",string.Join(" AND ",tokens));
         // .NET case folding gives consistent Russian substring matching, including Ё.

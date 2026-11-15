@@ -78,7 +78,7 @@ internal static class ProtocolTests
                 // Учебный сервер слушает IPv4; DNS и перебор IPv6 не участвуют в проверке протокола.
                 var id=store.SaveAccount(new(0,"Fixture "+protocol,protocol,"127.0.0.1",port,"SSL/TLS","test",Account.Protect("fixture-password")));var account=store.Accounts().Single(a=>a.Id==id);
                 // Ограничения простоя отдельно проверяет NetworkTests; TLS на CI получает время на инициализацию.
-                var sync=new SyncService(store,(_,_,_,_)=>true,idleTimeoutMilliseconds:10000,maxAttempts:1);var p=new Progress<JobProgress>();
+                var sync=new SyncService(store,(_,_,_,_)=>true,idleTimeoutMilliseconds:5000);var p=new Progress<JobProgress>();
                 var first=await sync.Run(account,p,timeout.Token);var second=await sync.Run(account,p,timeout.Token);await server;
                 assert(first.Added==(protocol=="IMAP"?2:1)&&first.Errors==0,protocol+": TLS-подключение и загрузка писем");
                 assert(second.Added==0&&second.Skipped==(protocol=="IMAP"?2:1),protocol+": повторная синхронизация пропускает сохранённые UID");

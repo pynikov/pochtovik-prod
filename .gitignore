@@ -1,0 +1,19 @@
+# Local mail, account settings, attachments and backups
+Данные/
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.eml
+**/*.msg
+.env
+.env.*
+# Build products and IDE state
+**/bin/
+**/obj/
+.vs/
+artifacts/
+*.user
+*.suo
+*.exe
+*.pdb
+src/dotnet/

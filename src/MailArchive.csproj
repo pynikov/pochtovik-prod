@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode><AssemblyName>MailArchive</AssemblyName>
+    <ApplicationIcon>Assets\mailbox.ico</ApplicationIcon><Product>Почтовый архив</Product><Title>Почтовый архив</Title><Description>Личный почтовый клиент и архив</Description>
+    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion><ApplicationManifest>app.manifest</ApplicationManifest><Version>2.2.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="MailKit" Version="4.18.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
+    <PackageReference Include="MsgReader" Version="6.2.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+  </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Assets\mailbox.ico" LogicalName="MailArchive.AppIcon.ico" /></ItemGroup>
+  <Target Name="RemoveUnusedWebViewWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup><Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" /></ItemGroup>
+  </Target>
+</Project>

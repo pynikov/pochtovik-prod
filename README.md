@@ -2,16 +2,16 @@
 <h1 align="center">Почтовый архив</h1>
 <p align="center"><strong>Письма · Поиск · Вложения · Локальный архив</strong></p>
 <p align="center"><strong>Версия 2.3.0</strong> · Почтовый клиент и архив для Windows x64</p>
-<p align="center"><a href="docs/OPERATIONS.md">📦 <strong>Установка и перенос</strong></a> · <a href="docs/DEVELOPMENT.md">🛠️ <strong>Собрать программу</strong></a> · <a href="docs/INDEX.md">📖 <strong>Документация</strong></a></p>
+<p align="center"><a href="https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0">📦 <strong>Скачать для Windows x64</strong></a> · <a href="docs/DEVELOPMENT.md">🛠️ <strong>Собрать программу</strong></a> · <a href="docs/INDEX.md">📖 <strong>Документация</strong></a></p>
 
 <a id="sections"></a>
 
 ### Разделы
 
 <table align="center" width="100%">
-<tr><td align="center" width="250"><a href="#overview">📌<br><strong>Описание приложения</strong></a></td><td align="center" width="250"><a href="#screens">💻<br><strong>Основные экраны</strong></a></td><td align="center" width="250"><a href="#architecture">🧭<br><strong>Архитектура приложения</strong></a></td><td align="center" width="250"><a href="#structure">📂<br><strong>Структура репозитория</strong></a></td></tr>
-<tr><td align="center" width="250"><a href="#features">✉️<br><strong>Работа с письмами</strong></a></td><td align="center" width="250"><a href="#database">💾<br><strong>Данные и связи</strong></a></td><td align="center" width="250"><a href="#technologies">🧰<br><strong>Технологии разработки</strong></a></td><td align="center" width="250"><a href="#installation">🛠️<br><strong>Установка и перенос</strong></a></td></tr>
-<tr><td align="center" width="250"><a href="#security">🔐<br><strong>Защита и сохранность</strong></a></td><td align="center" width="250"><a href="#development">🔧<br><strong>Разработка и сопровождение</strong></a></td><td align="center" width="250"><a href="#history">🕘<br><strong>История изменений</strong></a></td><td align="center" width="250"><a href="docs/INDEX.md">📚<br><strong>Документация</strong></a></td></tr>
+<tr><td align="center" width="25%"><a href="#overview">📌<br><strong>Описание приложения</strong></a></td><td align="center" width="25%"><a href="#screens">💻<br><strong>Основные экраны</strong></a></td><td align="center" width="25%"><a href="#architecture">🧭<br><strong>Архитектура приложения</strong></a></td><td align="center" width="25%"><a href="#structure">📂<br><strong>Структура репозитория</strong></a></td></tr>
+<tr><td align="center" width="25%"><a href="#features">✉️<br><strong>Работа с письмами</strong></a></td><td align="center" width="25%"><a href="#technologies">🧰<br><strong>Технологии разработки</strong></a></td><td align="center" width="25%"><a href="#database">💾<br><strong>Данные и связи</strong></a></td><td align="center" width="25%"><a href="#installation">🛠️<br><strong>Установка и перенос</strong></a></td></tr>
+<tr><td align="center" width="25%"><a href="#security">🔐<br><strong>Защита и сохранность</strong></a></td><td align="center" width="25%"><a href="#development">🔧<br><strong>Разработка и сопровождение</strong></a></td><td align="center" width="25%"><a href="#history">🕘<br><strong>История изменений</strong></a></td><td align="center" width="25%"><a href="docs/INDEX.md">📚<br><strong>Документация</strong></a></td></tr>
 </table>
 
 ---
@@ -168,27 +168,6 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 ---
 
-<a id="database"></a>
-
-## 💾 Данные и связи
-
-<p align="center"><a href="docs/assets/er.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/er.svg"><img src="docs/assets/er.svg" width="1000" alt="Основные физические и логические связи SQLite; полный состав в каталоге"></picture></a></p>
-
-Общий каталог содержит 18 таблиц SQLite: 13 обычных, одну виртуальную FTS5 и четыре внутренних таблицы индекса. Файл ящика содержит отдельную схему с BLOB-оригиналами. Обзор выше показывает основные связи, а не всю базу.
-
-<table width="100%"><thead><tr><th align="left" width="330">Данные</th><th align="left" width="670">Расположение и назначение</th></tr></thead><tbody>
-<tr><td>Общий архив</td><td><code>Данные/Архив/archive.sqlite</code>: настройки, письма, черновики, метки и индекс.</td></tr>
-<tr><td>Оригиналы</td><td><code>objects/</code>: MIME/MSG; вложения хранятся внутри оригиналов.</td></tr>
-<tr><td>Файлы ящиков</td><td><code>Ящики/mailbox-ID.sqlite</code>: поисковые записи и оригиналы BLOB, без пароля подключения.</td></tr>
-<tr><td>Рабочие файлы</td><td><code>staging/</code>, <code>view.json</code>, <code>operations.log</code>.</td></tr>
-<tr><td>Резервные снимки</td><td><code>Данные/Резервные копии/</code>: весь архив и журналы очистки.</td></tr>
-</tbody></table>
-
-[Полный каталог таблиц и столбцов](docs/DATABASE.md) · [Общая SQL-схема](docs/schema/main.sql) · [Схема файла ящика](docs/schema/mailbox.sql). Физические FK и логические ссылки различены. Для переноса нужен весь архив, а не одна база.
-<p align="right"><a href="#sections">↑ К разделам</a></p>
-
----
-
 <a id="technologies"></a>
 
 ## 🧰 Технологии разработки
@@ -215,15 +194,36 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 ---
 
+<a id="database"></a>
+
+## 💾 Данные и связи
+
+<p align="center"><a href="docs/assets/er.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/er.svg"><img src="docs/assets/er.svg" width="1000" alt="Основные физические и логические связи SQLite; полный состав в каталоге"></picture></a></p>
+
+Общий каталог содержит 18 таблиц SQLite: 13 обычных, одну виртуальную FTS5 и четыре внутренних таблицы индекса. Файл ящика содержит отдельную схему с BLOB-оригиналами. Обзор выше показывает основные связи, а не всю базу.
+
+<table width="100%"><thead><tr><th align="left" width="330">Данные</th><th align="left" width="670">Расположение и назначение</th></tr></thead><tbody>
+<tr><td>Общий архив</td><td><code>Данные/Архив/archive.sqlite</code>: настройки, письма, черновики, метки и индекс.</td></tr>
+<tr><td>Оригиналы</td><td><code>objects/</code>: MIME/MSG; вложения хранятся внутри оригиналов.</td></tr>
+<tr><td>Файлы ящиков</td><td><code>Ящики/mailbox-ID.sqlite</code>: поисковые записи и оригиналы BLOB, без пароля подключения.</td></tr>
+<tr><td>Рабочие файлы</td><td><code>staging/</code>, <code>view.json</code>, <code>operations.log</code>.</td></tr>
+<tr><td>Резервные снимки</td><td><code>Данные/Резервные копии/</code>: весь архив и журналы очистки.</td></tr>
+</tbody></table>
+
+[Полный каталог таблиц и столбцов](docs/DATABASE.md) · [Общая SQL-схема](docs/schema/main.sql) · [Схема файла ящика](docs/schema/mailbox.sql). Физические FK и логические ссылки различены. Для переноса нужен весь архив, а не одна база.
+<p align="right"><a href="#sections">↑ К разделам</a></p>
+
+---
+
 <a id="installation"></a>
 
 ## 🛠️ Установка и перенос
 
-1. Получите EXE версии 2.3.0 у владельца либо [соберите из исходников](docs/DEVELOPMENT.md).
+1. Скачайте [portable-выпуск 2.3.0 для Windows x64](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) либо [соберите из исходников](docs/DEVELOPMENT.md).
 2. Разместите его в отдельной папке с правом записи и запустите.
 3. В меню «Клиент» добавьте ящик или импортируйте письма.
 
-Публичный готовый дистрибутив в Releases не размещён. Для работы не нужны Git, SDK или Python; HTML использует Edge WebView2 Runtime. Для переноса закройте программу и скопируйте EXE и всю папку `Данные/Архив`. При обновлении заменяется только EXE, пользовательские данные сохраняются.
+В [Releases](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) доступны portable ZIP, исходники и SHA256SUMS.txt. Для работы не нужны Git, SDK или Python; HTML использует Edge WebView2 Runtime. Для переноса закройте программу и скопируйте EXE и всю папку `Данные/Архив`. При обновлении заменяется только EXE, пользовательские данные сохраняются.
 
 Полные снимки перед очисткой IMAP создаются каждый раз и автоматически не удаляются. Проверяйте их размер и храните нужные копии отдельно. [Установка, перенос и безопасное восстановление](docs/OPERATIONS.md).
 <p align="right"><a href="#sections">↑ К разделам</a></p>

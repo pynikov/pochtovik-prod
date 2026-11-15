@@ -4,6 +4,10 @@ import hashlib, json, subprocess, sys, html
 
 ROOT=Path(__file__).resolve().parents[1]
 PURPOSE={
+'windows.yml':'CI сборки Windows и изолированных почтовых сценариев',
+'check_publication.py':'Проверка секретов в Git и публикуемых файлах',
+'publication.yml':'CI проверки секретов с проверенной версией Gitleaks',
+'TESTING.md':'Среды, команды, результаты и границы воспроизводимых проверок',
 '.editorconfig':'Единые кодировка, окончания строк и пробелы',
 '.gitattributes':'Правила Git для текстовых и бинарных файлов',
 'repository-style.yml':'CI для единых таблиц, ссылок и русского коммита',

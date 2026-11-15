@@ -2,13 +2,15 @@
 
 [Индекс](INDEX.md) · [Каталоги и количества](STRUCTURE.md)
 
-162 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
+166 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
 
 <table width="100%"><thead><tr><th align="left" width="480">Файл</th><th align="left" width="520">Назначение</th></tr></thead><tbody>
 <tr><td><a href="../.editorconfig"><code>.editorconfig</code></a></td><td>Единые кодировка, окончания строк и пробелы</td></tr>
 <tr><td><a href="../.gitattributes"><code>.gitattributes</code></a></td><td>Правила Git для текстовых и бинарных файлов</td></tr>
 <tr><td><a href="../.github/workflows/documentation.yml"><code>.github/workflows/documentation.yml</code></a></td><td>GitHub Actions для документационных проверок</td></tr>
+<tr><td><a href="../.github/workflows/publication.yml"><code>.github/workflows/publication.yml</code></a></td><td>CI проверки секретов с проверенной версией Gitleaks</td></tr>
 
+<tr><td><a href="../.github/workflows/windows.yml"><code>.github/workflows/windows.yml</code></a></td><td>CI сборки Windows и изолированных почтовых сценариев</td></tr>
 <tr><td><a href="../.gitignore"><code>.gitignore</code></a></td><td>Исключения писем, баз, секретов и результатов сборки</td></tr>
 
 <tr><td><a href="../NOTICE"><code>NOTICE</code></a></td><td>Единые сведения WDSR о правообладателе и разработчике</td></tr>
@@ -29,6 +31,7 @@
 <tr><td><a href="../docs/SCREENSHOTS.json"><code>docs/SCREENSHOTS.json</code></a></td><td>Каталог оригинальных экранов · машинный реестр</td></tr>
 <tr><td><a href="../docs/SCREENSHOTS.md"><code>docs/SCREENSHOTS.md</code></a></td><td>Каталог оригинальных экранов</td></tr>
 <tr><td><a href="../docs/STRUCTURE.md"><code>docs/STRUCTURE.md</code></a></td><td>Каталоги с прямыми и рекурсивными количествами</td></tr>
+<tr><td><a href="../docs/TESTING.md"><code>docs/TESTING.md</code></a></td><td>Среды, команды, результаты и границы воспроизводимых проверок</td></tr>
 <tr><td><a href="../docs/UI_MAP.md"><code>docs/UI_MAP.md</code></a></td><td>Карта окон, состояний и непокрытых сценариев</td></tr>
 <tr><td><a href="../docs/USER_GUIDE.md"><code>docs/USER_GUIDE.md</code></a></td><td>Полный каталог пользовательских функций</td></tr>
 <tr><td><a href="../docs/assets/components.svg"><code>docs/assets/components.svg</code></a></td><td>Обзорная SVG-графика: components</td></tr>
@@ -131,6 +134,7 @@
 <tr><td><a href="../src/app.manifest"><code>src/app.manifest</code></a></td><td>Запуск с правами пользователя и совместимость Windows</td></tr>
 <tr><td><a href="../src/Собрать.ps1"><code>src/Собрать.ps1</code></a></td><td>Публикация самостоятельного Release EXE в корень checkout</td></tr>
 <tr><td><a href="../tests/documentation.py"><code>tests/documentation.py</code></a></td><td>Проверки документации, связей, графики, состава и реестров</td></tr>
+<tr><td><a href="../tools/check_publication.py"><code>tools/check_publication.py</code></a></td><td>Проверка секретов в Git и публикуемых файлах</td></tr>
 
 <tr><td><a href="../tools/docs_inventory.py"><code>tools/docs_inventory.py</code></a></td><td>Полный реестр Git-файлов, каталогов и контрольных сумм документов</td></tr>
 <tr><td><a href="../tools/render_diagrams.py"><code>tools/render_diagrams.py</code></a></td><td>Воспроизводимое построение настольных и вертикальных SVG-схем</td></tr>

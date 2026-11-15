@@ -1,0 +1,33 @@
+name: Сборка и сохранность почтового архива
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    name: Windows x64 и изолированные почтовые сценарии
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+        with:
+          dotnet-version: '10.0.404'
+      - name: Собрать Release
+        run: dotnet build src/MailArchive.csproj -c Release --nologo
+      - name: Проверить импорт поиск пароли сеть и очистку
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $assembly = 'src/bin/Release/net10.0-windows/MailArchive.dll'
+          foreach ($scenario in @('self-test','password-self-test','protocol-self-test','cleanup-self-test','all-mailbox-self-test')) {
+            $resultDirectory = Join-Path $env:RUNNER_TEMP ('mailarchive-' + $scenario)
+            & dotnet $assembly ('--' + $scenario) $resultDirectory
+            if ($LASTEXITCODE -ne 0) { throw ('Ошибка сценария: ' + $scenario) }
+            if (Test-Path -LiteralPath (Join-Path $resultDirectory 'error.txt')) { throw ('Сценарий записал ошибку: ' + $scenario) }
+            Get-ChildItem -LiteralPath $resultDirectory -File -Filter '*tests.txt' | ForEach-Object { Get-Content -LiteralPath $_.FullName }
+          }

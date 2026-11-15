@@ -1,8 +1,8 @@
 {
   "branch": "main",
   "scope": "Git tracked and non-ignored candidate files; runtime excluded",
-  "paths_sha256": "bc430a34bab3b3afb6d7498bbf02ae19341ba02ed86d5067b2129dbb38557593",
-  "file_count": 162,
+  "paths_sha256": "ebb1b80b103a30cb95542a6be255e3ab7ce27bc8eefad4797fb176265794459e",
+  "file_count": 166,
   "directory_count": 15,
   "files": [
     {
@@ -16,6 +16,14 @@
     {
       "path": ".github/workflows/documentation.yml",
       "purpose": "GitHub Actions для документационных проверок"
+    },
+    {
+      "path": ".github/workflows/publication.yml",
+      "purpose": "CI проверки секретов с проверенной версией Gitleaks"
+    },
+    {
+      "path": ".github/workflows/windows.yml",
+      "purpose": "CI сборки Windows и изолированных почтовых сценариев"
     },
     {
       "path": ".gitignore",
@@ -92,6 +100,10 @@
     {
       "path": "docs/STRUCTURE.md",
       "purpose": "Каталоги с прямыми и рекурсивными количествами"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "purpose": "Среды, команды, результаты и границы воспроизводимых проверок"
     },
     {
       "path": "docs/UI_MAP.md",
@@ -502,6 +514,10 @@
       "purpose": "Проверки документации, связей, графики, состава и реестров"
     },
     {
+      "path": "tools/check_publication.py",
+      "purpose": "Проверка секретов в Git и публикуемых файлах"
+    },
+    {
       "path": "tools/docs_inventory.py",
       "purpose": "Полный реестр Git-файлов, каталогов и контрольных сумм документов"
     },
@@ -646,28 +662,28 @@
     {
       "path": ".",
       "files_direct": 6,
-      "files_recursive": 162,
+      "files_recursive": 166,
       "directories_direct": 7,
       "directories_recursive": 15
     },
     {
       "path": ".github",
       "files_direct": 0,
-      "files_recursive": 2,
+      "files_recursive": 4,
       "directories_direct": 1,
       "directories_recursive": 1
     },
     {
       "path": ".github/workflows",
-      "files_direct": 2,
-      "files_recursive": 2,
+      "files_direct": 4,
+      "files_recursive": 4,
       "directories_direct": 0,
       "directories_recursive": 0
     },
     {
       "path": "docs",
-      "files_direct": 18,
-      "files_recursive": 46,
+      "files_direct": 19,
+      "files_recursive": 47,
       "directories_direct": 2,
       "directories_recursive": 5
     },
@@ -743,8 +759,8 @@
     },
     {
       "path": "tools",
-      "files_direct": 3,
-      "files_recursive": 3,
+      "files_direct": 4,
+      "files_recursive": 4,
       "directories_direct": 0,
       "directories_recursive": 0
     },

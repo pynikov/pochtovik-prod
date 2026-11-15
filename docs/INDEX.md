@@ -25,3 +25,5 @@
 - [Пакеты](DEPENDENCIES.json)
 - [Изображения и SHA-256](SCREENSHOTS.json)
 - [Документы и SHA-256](DOCUMENTS.json)
+
+[Проверки, тестовые среды и защита от публикации секретов](TESTING.md).

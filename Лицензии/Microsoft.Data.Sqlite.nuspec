@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata minClientVersion="3.6">
     <id>Microsoft.Data.Sqlite</id>
-    <version>8.0.33</version>
+    <version>10.0.14</version>
     <authors>Microsoft</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <license type="expression">MIT</license>
@@ -24,11 +24,12 @@ Microsoft.Data.Sqlite.SqliteTransaction</description>
     <copyright>© Microsoft Corporation. All rights reserved.</copyright>
     <tags>SQLite Data ADO.NET</tags>
     <serviceable>true</serviceable>
-    <repository type="git" url="https://github.com/dotnet/efcore" commit="cdb9db79320fd091247c1c9548e6377f98d3ec5c" />
+    <repository type="git" url="https://github.com/dotnet/dotnet" commit="0427b9abbead3fa64c6655eb4290c537397131fa" />
     <dependencies>
       <group targetFramework=".NETStandard2.0">
-        <dependency id="Microsoft.Data.Sqlite.Core" version="8.0.33" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Data.Sqlite.Core" version="10.0.14" exclude="Build,Analyzers" />
         <dependency id="SQLitePCLRaw.bundle_e_sqlite3" version="2.1.13" exclude="Build,Analyzers" />
+        <dependency id="SQLitePCLRaw.core" version="2.1.13" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>

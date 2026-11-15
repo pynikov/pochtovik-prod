@@ -1,0 +1,152 @@
+{
+  "product_version": "2.3.0",
+  "runtime": "10.0.14",
+  "target": "net10.0-windows",
+  "rid": "win-x64",
+  "packages": [
+    {
+      "name": "BouncyCastle.Cryptography",
+      "version": "2.7.0",
+      "direct": false,
+      "license": "MIT",
+      "source": "https://www.bouncycastle.org/stable/nuget/csharp/website",
+      "metadata": "../Лицензии/BouncyCastle.Cryptography.nuspec"
+    },
+    {
+      "name": "HtmlAgilityPack",
+      "version": "1.13.1",
+      "direct": true,
+      "license": "MIT",
+      "source": "http://html-agility-pack.net/",
+      "metadata": "../Лицензии/HtmlAgilityPack.nuspec"
+    },
+    {
+      "name": "MailKit",
+      "version": "4.18.2",
+      "direct": true,
+      "license": "MIT",
+      "source": "http://www.mimekit.net/",
+      "metadata": "../Лицензии/MailKit.nuspec"
+    },
+    {
+      "name": "Microsoft.Data.Sqlite.Core",
+      "version": "10.0.14",
+      "direct": false,
+      "license": "MIT",
+      "source": "https://docs.microsoft.com/dotnet/standard/data/sqlite/",
+      "metadata": "../Лицензии/Microsoft.Data.Sqlite.Core.nuspec"
+    },
+    {
+      "name": "Microsoft.Data.Sqlite",
+      "version": "10.0.14",
+      "direct": true,
+      "license": "MIT",
+      "source": "https://docs.microsoft.com/dotnet/standard/data/sqlite/",
+      "metadata": "../Лицензии/Microsoft.Data.Sqlite.nuspec"
+    },
+    {
+      "name": "Microsoft.IO.RecyclableMemoryStream",
+      "version": "3.0.1",
+      "direct": false,
+      "license": "MIT",
+      "source": "https://github.com/Microsoft/Microsoft.IO.RecyclableMemoryStream",
+      "metadata": "../Лицензии/Microsoft.IO.RecyclableMemoryStream.nuspec"
+    },
+    {
+      "name": "Microsoft.Maui.Graphics",
+      "version": "10.0.110",
+      "direct": false,
+      "license": "MIT",
+      "source": "https://github.com/dotnet/maui",
+      "metadata": "../Лицензии/Microsoft.Maui.Graphics.nuspec"
+    },
+    {
+      "name": "Microsoft.NET.ILLink.Tasks",
+      "version": "10.0.14",
+      "direct": false,
+      "license": "MIT",
+      "source": "https://dot.net/",
+      "metadata": "../Лицензии/Microsoft.NET.ILLink.Tasks.nuspec"
+    },
+    {
+      "name": "Microsoft.Web.WebView2",
+      "version": "1.0.4314.35",
+      "direct": true,
+      "license": "LICENSE.txt",
+      "source": "https://aka.ms/webview",
+      "metadata": "../Лицензии/Microsoft.Web.WebView2.nuspec"
+    },
+    {
+      "name": "MimeKit",
+      "version": "4.18.2",
+      "direct": false,
+      "license": "MIT",
+      "source": "https://www.mimekit.net/",
+      "metadata": "../Лицензии/MimeKit.nuspec"
+    },
+    {
+      "name": "MsgReader",
+      "version": "6.2.0",
+      "direct": true,
+      "license": "MIT",
+      "source": "https://github.com/Sicos1977/MSGReader",
+      "metadata": "../Лицензии/MsgReader.nuspec"
+    },
+    {
+      "name": "OpenMcdf",
+      "version": "3.3.0",
+      "direct": false,
+      "license": "MPL-2.0",
+      "source": "https://openmcdf.github.io/openmcdf/",
+      "metadata": "../Лицензии/OpenMcdf.nuspec"
+    },
+    {
+      "name": "RtfPipe",
+      "version": "2.0.7677.4303",
+      "direct": false,
+      "license": "См. метаданные NuGet",
+      "source": "https://github.com/erdomke/RtfPipe",
+      "metadata": "../Лицензии/RtfPipe.nuspec"
+    },
+    {
+      "name": "SQLitePCLRaw.bundle_e_sqlite3",
+      "version": "2.1.13",
+      "direct": false,
+      "license": "Apache-2.0",
+      "source": "https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/2.1.13",
+      "metadata": "../Лицензии/SQLitePCLRaw.bundle_e_sqlite3.nuspec"
+    },
+    {
+      "name": "SQLitePCLRaw.core",
+      "version": "2.1.13",
+      "direct": false,
+      "license": "Apache-2.0",
+      "source": "https://www.nuget.org/packages/SQLitePCLRaw.core/2.1.13",
+      "metadata": "../Лицензии/SQLitePCLRaw.core.nuspec"
+    },
+    {
+      "name": "SQLitePCLRaw.lib.e_sqlite3",
+      "version": "2.1.13",
+      "direct": false,
+      "license": "Apache-2.0",
+      "source": "https://www.nuget.org/packages/SQLitePCLRaw.lib.e_sqlite3/2.1.13",
+      "metadata": "../Лицензии/SQLitePCLRaw.lib.e_sqlite3.nuspec"
+    },
+    {
+      "name": "SQLitePCLRaw.provider.e_sqlite3",
+      "version": "2.1.13",
+      "direct": false,
+      "license": "Apache-2.0",
+      "source": "https://www.nuget.org/packages/SQLitePCLRaw.provider.e_sqlite3/2.1.13",
+      "metadata": "../Лицензии/SQLitePCLRaw.provider.e_sqlite3.nuspec"
+    },
+    {
+      "name": "UTF.Unknown",
+      "version": "2.7.0",
+      "direct": false,
+      "license": "MPL-1.1",
+      "source": "https://github.com/CharsetDetector/UTF-unknown",
+      "metadata": "../Лицензии/UTF.Unknown.nuspec"
+    }
+  ]
+}

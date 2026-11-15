@@ -1,0 +1,1497 @@
+[
+  {
+    "name": "main",
+    "tables": [
+      {
+        "name": "account_revisions",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "revision",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "accounts",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "protocol",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "host",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "port",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "security",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "login",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "secret",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "client_preferences",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "key",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "value",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "contacts",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "email",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "notes",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "drafts",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "recipients",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "cc",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "bcc",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "subject",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "body",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "attachments",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 8,
+            "name": "status",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 9,
+            "name": "updated",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 10,
+            "name": "include_signature",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": "1",
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "folders",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "path",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "separator",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "display_name",
+            "type": "TEXT",
+            "notnull": true,
+            "default": "''",
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "is_local",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": "0",
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "hidden",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": "0",
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "NO ACTION"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "mail_fts",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "subject",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 1,
+            "name": "sender",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "recipients",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "body",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 virtual"
+      },
+      {
+        "name": "mail_fts_config",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "k",
+            "type": "",
+            "notnull": true,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "v",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_fts_data",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "block",
+            "type": "BLOB",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_fts_docsize",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "sz",
+            "type": "BLOB",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_fts_idx",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "segid",
+            "type": "",
+            "notnull": true,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "term",
+            "type": "",
+            "notnull": true,
+            "default": null,
+            "pk": 2
+          },
+          {
+            "cid": 2,
+            "name": "pgno",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_rules",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "kind",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "needle",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "enabled",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": "1",
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "folders",
+            "column": "folder_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          },
+          {
+            "id": 1,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "message_locations",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "message_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "previous_folder_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "folders",
+            "column": "folder_id",
+            "target": "id",
+            "on_delete": "NO ACTION"
+          },
+          {
+            "id": 1,
+            "table": "messages",
+            "column": "message_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "message_marks",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "message_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "favorite",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": "0",
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "tags",
+            "type": "TEXT",
+            "notnull": true,
+            "default": "''",
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "color",
+            "type": "TEXT",
+            "notnull": true,
+            "default": "''",
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "messages",
+            "column": "message_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "message_states",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "message_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "is_read",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "messages",
+            "column": "message_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "messages",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "source_key",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "sender",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "recipients",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "subject",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "date",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 8,
+            "name": "body",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 9,
+            "name": "raw_path",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 10,
+            "name": "attachments",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 11,
+            "name": "has_attachments",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "folders",
+            "column": "folder_id",
+            "target": "id",
+            "on_delete": "NO ACTION"
+          },
+          {
+            "id": 1,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "NO ACTION"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "sender_settings",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "display_name",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "from_address",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "smtp_host",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "smtp_port",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "smtp_security",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "smtp_login",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "smtp_secret",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 8,
+            "name": "signature",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "accounts",
+            "column": "account_id",
+            "target": "id",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "kind": "table"
+      },
+      {
+        "name": "source_files",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "source_key",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 2
+          },
+          {
+            "cid": 2,
+            "name": "raw_path",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [
+          {
+            "id": 0,
+            "table": "folders",
+            "column": "folder_id",
+            "target": "id",
+            "on_delete": "NO ACTION"
+          }
+        ],
+        "kind": "table"
+      }
+    ]
+  },
+  {
+    "name": "mailbox",
+    "tables": [
+      {
+        "name": "accounts",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "name",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "protocol",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "host",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "port",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "security",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "login",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "secret",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "folders",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "path",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "separator",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "display_name",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "is_local",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": "0",
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "hidden",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": "0",
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "mail_fts",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "subject",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 1,
+            "name": "sender",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "recipients",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "body",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 virtual"
+      },
+      {
+        "name": "mail_fts_config",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "k",
+            "type": "",
+            "notnull": true,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "v",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_fts_data",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "block",
+            "type": "BLOB",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_fts_docsize",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "sz",
+            "type": "BLOB",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "mail_fts_idx",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "segid",
+            "type": "",
+            "notnull": true,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "term",
+            "type": "",
+            "notnull": true,
+            "default": null,
+            "pk": 2
+          },
+          {
+            "cid": 2,
+            "name": "pgno",
+            "type": "",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "FTS5 shadow"
+      },
+      {
+        "name": "message_locations",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "message_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "previous_folder_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "message_marks",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "message_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "favorite",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": "0",
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "tags",
+            "type": "TEXT",
+            "notnull": true,
+            "default": "''",
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "color",
+            "type": "TEXT",
+            "notnull": true,
+            "default": "''",
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "message_states",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "message_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "is_read",
+            "type": "INTEGER",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "messages",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "account_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 3,
+            "name": "source_key",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 4,
+            "name": "sender",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 5,
+            "name": "recipients",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 6,
+            "name": "subject",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 7,
+            "name": "date",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 8,
+            "name": "body",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 9,
+            "name": "raw_path",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 10,
+            "name": "attachments",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 11,
+            "name": "has_attachments",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "mirror_meta",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "key",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "value",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "originals",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "path",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "cid": 1,
+            "name": "sha256",
+            "type": "TEXT",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "content",
+            "type": "BLOB",
+            "notnull": true,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      },
+      {
+        "name": "source_files",
+        "columns": [
+          {
+            "cid": 0,
+            "name": "folder_id",
+            "type": "INTEGER",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 1,
+            "name": "source_key",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "cid": 2,
+            "name": "raw_path",
+            "type": "TEXT",
+            "notnull": false,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "foreign_keys": [],
+        "kind": "table"
+      }
+    ]
+  }
+]

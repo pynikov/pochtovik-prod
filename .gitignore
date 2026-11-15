@@ -17,3 +17,5 @@ artifacts/
 *.exe
 *.pdb
 src/dotnet/
+__pycache__/
+*.pyc

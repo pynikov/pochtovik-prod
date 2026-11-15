@@ -1,0 +1,751 @@
+{
+  "branch": "main",
+  "scope": "Git tracked and non-ignored candidate files; runtime excluded",
+  "paths_sha256": "d99c73b1f83e0438ebbbfa4a9b307c65e5c27c98600c28c86e9006f406eab577",
+  "file_count": 157,
+  "directory_count": 15,
+  "files": [
+    {
+      "path": ".github/workflows/documentation.yml",
+      "purpose": "GitHub Actions для документационных проверок"
+    },
+    {
+      "path": ".gitignore",
+      "purpose": "Исключения писем, баз, секретов и результатов сборки"
+    },
+    {
+      "path": "NOTICE",
+      "purpose": "Единые сведения WDSR о правообладателе и разработчике"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Главный обзор продукта, экранов, возможностей и навигация"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "purpose": "Компоненты, сетевые потоки и фоновые задачи"
+    },
+    {
+      "path": "docs/ASSET_SOURCES.md",
+      "purpose": "Источники графики и авторство"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "purpose": "Сохранённая история продукта и отдельные редакции документации"
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "purpose": "Таблицы, столбцы, ключи и форматы данных"
+    },
+    {
+      "path": "docs/DATABASE_SCHEMA.json",
+      "purpose": "Машинные столбцы и физические внешние ключи · машинный реестр"
+    },
+    {
+      "path": "docs/DEPENDENCIES.json",
+      "purpose": "Версии и лицензии зависимостей · машинный реестр"
+    },
+    {
+      "path": "docs/DEPENDENCIES.md",
+      "purpose": "Версии и лицензии зависимостей"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "purpose": "Сборка, служебные CLI-команды и изолированные проверки"
+    },
+    {
+      "path": "docs/DOCUMENTS.json",
+      "purpose": "Контрольные суммы документации · машинный реестр"
+    },
+    {
+      "path": "docs/FILE_CATALOG.md",
+      "purpose": "Назначение каждого файла репозитория"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "purpose": "Индекс документации"
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "purpose": "Установка, перенос, копии и восстановление"
+    },
+    {
+      "path": "docs/REPOSITORY_INVENTORY.json",
+      "purpose": "Машинный перечень файлов и каталогов · машинный реестр"
+    },
+    {
+      "path": "docs/SCREENSHOTS.json",
+      "purpose": "Каталог оригинальных экранов · машинный реестр"
+    },
+    {
+      "path": "docs/SCREENSHOTS.md",
+      "purpose": "Каталог оригинальных экранов"
+    },
+    {
+      "path": "docs/STRUCTURE.md",
+      "purpose": "Каталоги с прямыми и рекурсивными количествами"
+    },
+    {
+      "path": "docs/UI_MAP.md",
+      "purpose": "Карта окон, состояний и непокрытых сценариев"
+    },
+    {
+      "path": "docs/USER_GUIDE.md",
+      "purpose": "Полный каталог пользовательских функций"
+    },
+    {
+      "path": "docs/assets/components.svg",
+      "purpose": "Обзорная SVG-графика: components"
+    },
+    {
+      "path": "docs/assets/er.svg",
+      "purpose": "Обзорная SVG-графика: er"
+    },
+    {
+      "path": "docs/assets/logos/LICENSE.txt",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/logos/csharp-original.svg",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/logos/dotnetcore-original.svg",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/logos/git-original.svg",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/logos/github-original.svg",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/logos/sqlite-original.svg",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/logos/windows11-original.svg",
+      "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/mobile/components.svg",
+      "purpose": "Вертикальная схема для узкого экрана: components"
+    },
+    {
+      "path": "docs/assets/mobile/er.svg",
+      "purpose": "Вертикальная схема для узкого экрана: er"
+    },
+    {
+      "path": "docs/assets/mobile/product.svg",
+      "purpose": "Вертикальная схема для узкого экрана: product"
+    },
+    {
+      "path": "docs/assets/mobile/structure.svg",
+      "purpose": "Вертикальная схема для узкого экрана: structure"
+    },
+    {
+      "path": "docs/assets/mobile/workflow.svg",
+      "purpose": "Вертикальная схема для узкого экрана: workflow"
+    },
+    {
+      "path": "docs/assets/product-mark.svg",
+      "purpose": "Обзорная SVG-графика: product-mark"
+    },
+    {
+      "path": "docs/assets/product.svg",
+      "purpose": "Обзорная SVG-графика: product"
+    },
+    {
+      "path": "docs/assets/structure.svg",
+      "purpose": "Обзорная SVG-графика: structure"
+    },
+    {
+      "path": "docs/assets/technologies.svg",
+      "purpose": "Обзорная SVG-графика: technologies"
+    },
+    {
+      "path": "docs/assets/wdsr/dzen.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/wdsr/max.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/wdsr/rutube.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/wdsr/telegram.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/wdsr/vk.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/wdsr/x.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/wdsr/youtube.svg",
+      "purpose": "Единая социальная кнопка WDSR из образца"
+    },
+    {
+      "path": "docs/assets/workflow.svg",
+      "purpose": "Обзорная SVG-графика: workflow"
+    },
+    {
+      "path": "docs/schema/mailbox.sql",
+      "purpose": "Пустая воспроизводимая схема mailbox; без пользовательских записей"
+    },
+    {
+      "path": "docs/schema/main.sql",
+      "purpose": "Пустая воспроизводимая схема main; без пользовательских записей"
+    },
+    {
+      "path": "screenshots/2.3.0/account.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/analytics-filled.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/analytics.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/compose-filled.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/compose.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/contact-editor.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/contacts.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/folder.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/html.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/import.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/mail-list.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/main.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/name.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/new-account.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/rule-editor.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/rules.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/security.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/sender.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "screenshots/2.3.0/small-window.png",
+      "purpose": "Оригинальный экран 2.3.0; состояние и SHA-256 в docs/SCREENSHOTS.json"
+    },
+    {
+      "path": "src/AllMailboxCleanup.cs",
+      "purpose": "Последовательная загрузка и проверенная очистка всех IMAP-ящиков"
+    },
+    {
+      "path": "src/AllMailboxMain.cs",
+      "purpose": "Кнопка и интерфейс общей очистки ящиков"
+    },
+    {
+      "path": "src/AllMailboxTests.cs",
+      "purpose": "Изолированные проверки: AllMailbox"
+    },
+    {
+      "path": "src/AnalyticsForm.cs",
+      "purpose": "Аналитическая панель, периодизация, график и CSV"
+    },
+    {
+      "path": "src/AppBrand.cs",
+      "purpose": "Значок продукта и единые заголовки окон"
+    },
+    {
+      "path": "src/ArchiveDialogs.cs",
+      "purpose": "Диалоги сохранения, подтверждения и выбора файлов"
+    },
+    {
+      "path": "src/ArchiveStore.cs",
+      "purpose": "Общая SQLite-база, MIME-оригиналы, полнотекстовый поиск и папки"
+    },
+    {
+      "path": "src/ArchiveTreeView.cs",
+      "purpose": "Отрисовка и взаимодействие с деревом ящиков"
+    },
+    {
+      "path": "src/Assets/mailbox.ico",
+      "purpose": "Исходный знак приложения в формате ICO"
+    },
+    {
+      "path": "src/Assets/mailbox.png",
+      "purpose": "Исходный знак приложения в формате PNG"
+    },
+    {
+      "path": "src/Assets/mailbox.svg",
+      "purpose": "Исходный знак приложения в формате SVG"
+    },
+    {
+      "path": "src/BulkActionTests.cs",
+      "purpose": "Изолированные проверки: BulkAction"
+    },
+    {
+      "path": "src/CleanupTests.cs",
+      "purpose": "Изолированные проверки: Cleanup"
+    },
+    {
+      "path": "src/ClientDialogs.cs",
+      "purpose": "Окна SMTP, контактов и правил"
+    },
+    {
+      "path": "src/ClientMain.cs",
+      "purpose": "Клиентские команды, HTML, метки, ответ и пересылка"
+    },
+    {
+      "path": "src/ClientModels.cs",
+      "purpose": "Модели отправителя, контактов, правил и черновиков"
+    },
+    {
+      "path": "src/ClientStore.cs",
+      "purpose": "Хранение контактов, правил, черновиков, меток и аналитики"
+    },
+    {
+      "path": "src/ClientTests.cs",
+      "purpose": "Изолированные проверки: Client"
+    },
+    {
+      "path": "src/ClientVisuals.cs",
+      "purpose": "Общее оформление списков клиента"
+    },
+    {
+      "path": "src/ComposeForm.cs",
+      "purpose": "Редактор письма, вложения, сохранение и отправка"
+    },
+    {
+      "path": "src/CredentialPolicy.cs",
+      "purpose": "Настройки защиты паролей Windows DPAPI"
+    },
+    {
+      "path": "src/Dialogs.cs",
+      "purpose": "Настройки получения и выбор формата импорта"
+    },
+    {
+      "path": "src/FolderDialog.cs",
+      "purpose": "Выбор папки назначения и создание локальной папки"
+    },
+    {
+      "path": "src/ImportService.cs",
+      "purpose": "Импорт EML, MBOX, MSG и PST через Outlook COM"
+    },
+    {
+      "path": "src/InputFrame.cs",
+      "purpose": "Рамка и состояния поля ввода"
+    },
+    {
+      "path": "src/MailActions.cs",
+      "purpose": "Перемещение, локальная корзина, восстановление и удаление"
+    },
+    {
+      "path": "src/MailArchive.csproj",
+      "purpose": "Версия, Windows-target, runtime и прямые NuGet-зависимости"
+    },
+    {
+      "path": "src/MailboxFiles.cs",
+      "purpose": "Зеркала ящиков SQLite с оригиналами BLOB"
+    },
+    {
+      "path": "src/MainForm.cs",
+      "purpose": "Главное окно, фильтры, дерево, списки и операции"
+    },
+    {
+      "path": "src/Models.cs",
+      "purpose": "Модели ящика, папки, письма, поиска и прогресса"
+    },
+    {
+      "path": "src/NameDialog.cs",
+      "purpose": "Ввод имени, тега или другого текстового значения"
+    },
+    {
+      "path": "src/NetworkIO.cs",
+      "purpose": "Контроль сетевого простоя, передачи и отмены"
+    },
+    {
+      "path": "src/NetworkTests.cs",
+      "purpose": "Изолированные проверки: Network"
+    },
+    {
+      "path": "src/PasswordTests.cs",
+      "purpose": "Изолированные проверки: Password"
+    },
+    {
+      "path": "src/PolishTests.cs",
+      "purpose": "Изолированные проверки: Polish"
+    },
+    {
+      "path": "src/PreviewTests.cs",
+      "purpose": "Изолированные проверки: Preview"
+    },
+    {
+      "path": "src/Program.cs",
+      "purpose": "Точка входа, CLI, выбор архива и ограничение повторного запуска"
+    },
+    {
+      "path": "src/ProtocolTests.cs",
+      "purpose": "Изолированные проверки: Protocol"
+    },
+    {
+      "path": "src/ReadState.cs",
+      "purpose": "Сохранение локальных признаков прочтения"
+    },
+    {
+      "path": "src/ReadStateTests.cs",
+      "purpose": "Изолированные проверки: ReadState"
+    },
+    {
+      "path": "src/SafeMailHtml.cs",
+      "purpose": "Очистка HTML, разрешение MIME-картинок и WebView2"
+    },
+    {
+      "path": "src/SelectionHeader.cs",
+      "purpose": "Чекбокс выбора страницы в заголовке списка"
+    },
+    {
+      "path": "src/SelfTest.cs",
+      "purpose": "Импорт, вложения, поиск и нагрузочные проверки тестового архива"
+    },
+    {
+      "path": "src/Sending.cs",
+      "purpose": "Построение MIME и SMTP-отправка с обработкой неизвестного результата"
+    },
+    {
+      "path": "src/ServerCleanupService.cs",
+      "purpose": "Полная копия, проверка MIME/UID, подтверждённое удаление IMAP"
+    },
+    {
+      "path": "src/SyncCommand.cs",
+      "purpose": "Диагностические и служебные CLI-команды"
+    },
+    {
+      "path": "src/SyncService.cs",
+      "purpose": "Получение IMAP/POP3 с сохранением UID и повтором загрузки"
+    },
+    {
+      "path": "src/Theme.cs",
+      "purpose": "Палитра, кнопки, поля, календарь и элементы интерфейса"
+    },
+    {
+      "path": "src/UiFunctionalTests.cs",
+      "purpose": "Изолированные проверки: UiFunctional"
+    },
+    {
+      "path": "src/UiPreview.cs",
+      "purpose": "Изолированная съёмка размеров интерфейса и запуск UI-проверок"
+    },
+    {
+      "path": "src/app.manifest",
+      "purpose": "Запуск с правами пользователя и совместимость Windows"
+    },
+    {
+      "path": "src/Собрать.ps1",
+      "purpose": "Публикация самостоятельного Release EXE в корень checkout"
+    },
+    {
+      "path": "tests/documentation.py",
+      "purpose": "Проверки документации, связей, графики, состава и реестров"
+    },
+    {
+      "path": "tools/docs_inventory.py",
+      "purpose": "Полный реестр Git-файлов, каталогов и контрольных сумм документов"
+    },
+    {
+      "path": "tools/render_diagrams.py",
+      "purpose": "Воспроизводимое построение настольных и вертикальных SVG-схем"
+    },
+    {
+      "path": "Лицензии/BouncyCastle.Cryptography-LICENSE.md",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/BouncyCastle.Cryptography.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/HtmlAgilityPack.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/MailKit.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.Bcl.Cryptography.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.Data.Sqlite.Core.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.Data.Sqlite.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.IO.RecyclableMemoryStream.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.Maui.Graphics-LICENSE.TXT",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/Microsoft.Maui.Graphics.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.NET.ILLink.Tasks-LICENSE.TXT",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/Microsoft.NET.ILLink.Tasks.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/Microsoft.Web.WebView2-LICENSE.txt",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/Microsoft.Web.WebView2-NOTICE.txt",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/Microsoft.Web.WebView2.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/MimeKit.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/MsgReader.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/OpenMcdf.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/RtfPipe.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/SQLitePCLRaw.bundle_e_sqlite3.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/SQLitePCLRaw.core.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/SQLitePCLRaw.lib.e_sqlite3.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/SQLitePCLRaw.provider.e_sqlite3.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/System.Formats.Asn1.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/System.Memory-LICENSE.TXT",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/System.Memory.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/System.Numerics.Vectors.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/System.Security.Cryptography.Pkcs.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/System.Security.Cryptography.ProtectedData-LICENSE.TXT",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/System.Security.Cryptography.ProtectedData.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/UTF.Unknown.nuspec",
+      "purpose": "Метаданные NuGet-компонента"
+    },
+    {
+      "path": "Лицензии/dotnet-LICENSE.txt",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    },
+    {
+      "path": "Лицензии/Компоненты.txt",
+      "purpose": "Уведомление, лицензия или перечень сторонних компонентов"
+    }
+  ],
+  "directories": [
+    {
+      "path": ".",
+      "files_direct": 3,
+      "files_recursive": 157,
+      "directories_direct": 7,
+      "directories_recursive": 15
+    },
+    {
+      "path": ".github",
+      "files_direct": 0,
+      "files_recursive": 1,
+      "directories_direct": 1,
+      "directories_recursive": 1
+    },
+    {
+      "path": ".github/workflows",
+      "files_direct": 1,
+      "files_recursive": 1,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "docs",
+      "files_direct": 18,
+      "files_recursive": 46,
+      "directories_direct": 2,
+      "directories_recursive": 5
+    },
+    {
+      "path": "docs/assets",
+      "files_direct": 7,
+      "files_recursive": 26,
+      "directories_direct": 3,
+      "directories_recursive": 3
+    },
+    {
+      "path": "docs/assets/logos",
+      "files_direct": 7,
+      "files_recursive": 7,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "docs/assets/mobile",
+      "files_direct": 5,
+      "files_recursive": 5,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "docs/assets/wdsr",
+      "files_direct": 7,
+      "files_recursive": 7,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "docs/schema",
+      "files_direct": 2,
+      "files_recursive": 2,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "screenshots",
+      "files_direct": 0,
+      "files_recursive": 19,
+      "directories_direct": 1,
+      "directories_recursive": 1
+    },
+    {
+      "path": "screenshots/2.3.0",
+      "files_direct": 19,
+      "files_recursive": 19,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "src",
+      "files_direct": 49,
+      "files_recursive": 52,
+      "directories_direct": 1,
+      "directories_recursive": 1
+    },
+    {
+      "path": "src/Assets",
+      "files_direct": 3,
+      "files_recursive": 3,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "tests",
+      "files_direct": 1,
+      "files_recursive": 1,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "tools",
+      "files_direct": 2,
+      "files_recursive": 2,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "Лицензии",
+      "files_direct": 33,
+      "files_recursive": 33,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    }
+  ]
+}

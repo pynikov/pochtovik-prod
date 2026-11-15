@@ -1,10 +1,18 @@
 {
   "branch": "main",
   "scope": "Git tracked and non-ignored candidate files; runtime excluded",
-  "paths_sha256": "d99c73b1f83e0438ebbbfa4a9b307c65e5c27c98600c28c86e9006f406eab577",
-  "file_count": 157,
+  "paths_sha256": "bc430a34bab3b3afb6d7498bbf02ae19341ba02ed86d5067b2129dbb38557593",
+  "file_count": 162,
   "directory_count": 15,
   "files": [
+    {
+      "path": ".editorconfig",
+      "purpose": "Единые кодировка, окончания строк и пробелы"
+    },
+    {
+      "path": ".gitattributes",
+      "purpose": "Правила Git для текстовых и бинарных файлов"
+    },
     {
       "path": ".github/workflows/documentation.yml",
       "purpose": "GitHub Actions для документационных проверок"
@@ -637,22 +645,22 @@
   "directories": [
     {
       "path": ".",
-      "files_direct": 3,
-      "files_recursive": 157,
+      "files_direct": 6,
+      "files_recursive": 162,
       "directories_direct": 7,
       "directories_recursive": 15
     },
     {
       "path": ".github",
       "files_direct": 0,
-      "files_recursive": 1,
+      "files_recursive": 2,
       "directories_direct": 1,
       "directories_recursive": 1
     },
     {
       "path": ".github/workflows",
-      "files_direct": 1,
-      "files_recursive": 1,
+      "files_direct": 2,
+      "files_recursive": 2,
       "directories_direct": 0,
       "directories_recursive": 0
     },
@@ -735,8 +743,8 @@
     },
     {
       "path": "tools",
-      "files_direct": 2,
-      "files_recursive": 2,
+      "files_direct": 3,
+      "files_recursive": 3,
       "directories_direct": 0,
       "directories_recursive": 0
     },

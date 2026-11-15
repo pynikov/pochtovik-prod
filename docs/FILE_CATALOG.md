@@ -2,11 +2,15 @@
 
 [Индекс](INDEX.md) · [Каталоги и количества](STRUCTURE.md)
 
-157 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
+162 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
 
 <table width="100%"><thead><tr><th align="left" width="480">Файл</th><th align="left" width="520">Назначение</th></tr></thead><tbody>
+<tr><td><a href="../.editorconfig"><code>.editorconfig</code></a></td><td>Единые кодировка, окончания строк и пробелы</td></tr>
+<tr><td><a href="../.gitattributes"><code>.gitattributes</code></a></td><td>Правила Git для текстовых и бинарных файлов</td></tr>
 <tr><td><a href="../.github/workflows/documentation.yml"><code>.github/workflows/documentation.yml</code></a></td><td>GitHub Actions для документационных проверок</td></tr>
+
 <tr><td><a href="../.gitignore"><code>.gitignore</code></a></td><td>Исключения писем, баз, секретов и результатов сборки</td></tr>
+
 <tr><td><a href="../NOTICE"><code>NOTICE</code></a></td><td>Единые сведения WDSR о правообладателе и разработчике</td></tr>
 <tr><td><a href="../README.md"><code>README.md</code></a></td><td>Главный обзор продукта, экранов, возможностей и навигация</td></tr>
 <tr><td><a href="../docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a></td><td>Компоненты, сетевые потоки и фоновые задачи</td></tr>
@@ -127,6 +131,7 @@
 <tr><td><a href="../src/app.manifest"><code>src/app.manifest</code></a></td><td>Запуск с правами пользователя и совместимость Windows</td></tr>
 <tr><td><a href="../src/Собрать.ps1"><code>src/Собрать.ps1</code></a></td><td>Публикация самостоятельного Release EXE в корень checkout</td></tr>
 <tr><td><a href="../tests/documentation.py"><code>tests/documentation.py</code></a></td><td>Проверки документации, связей, графики, состава и реестров</td></tr>
+
 <tr><td><a href="../tools/docs_inventory.py"><code>tools/docs_inventory.py</code></a></td><td>Полный реестр Git-файлов, каталогов и контрольных сумм документов</td></tr>
 <tr><td><a href="../tools/render_diagrams.py"><code>tools/render_diagrams.py</code></a></td><td>Воспроизводимое построение настольных и вертикальных SVG-схем</td></tr>
 <tr><td><a href="../Лицензии/BouncyCastle.Cryptography-LICENSE.md"><code>Лицензии/BouncyCastle.Cryptography-LICENSE.md</code></a></td><td>Уведомление, лицензия или перечень сторонних компонентов</td></tr>

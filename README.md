@@ -9,9 +9,9 @@
 ### Разделы
 
 <table align="center" width="100%">
-<tr><td align="center" width="250"><a href="#overview">📌<br><strong>Обзор</strong></a></td><td align="center" width="250"><a href="#screens">💻<br><strong>Экраны</strong></a></td><td align="center" width="250"><a href="#architecture">🧭<br><strong>Архитектура</strong></a></td><td align="center" width="250"><a href="#structure">📂<br><strong>Структура</strong></a></td></tr>
-<tr><td align="center" width="250"><a href="#features">✉️<br><strong>Возможности</strong></a></td><td align="center" width="250"><a href="#database">💾<br><strong>Данные</strong></a></td><td align="center" width="250"><a href="#technologies">🧰<br><strong>Технологии</strong></a></td><td align="center" width="250"><a href="#installation">📦<br><strong>Установка</strong></a></td></tr>
-<tr><td align="center" width="250"><a href="#security">🔐<br><strong>Защита</strong></a></td><td align="center" width="250"><a href="#development">🛠️<br><strong>Разработка</strong></a></td><td align="center" width="250"><a href="#history">🕘<br><strong>История</strong></a></td><td align="center" width="250"><a href="docs/INDEX.md">📚<br><strong>Документация</strong></a></td></tr>
+<tr><td align="center" width="250"><a href="#overview">📌<br><strong>Описание приложения</strong></a></td><td align="center" width="250"><a href="#screens">💻<br><strong>Основные экраны</strong></a></td><td align="center" width="250"><a href="#architecture">🧭<br><strong>Архитектура приложения</strong></a></td><td align="center" width="250"><a href="#structure">📂<br><strong>Структура репозитория</strong></a></td></tr>
+<tr><td align="center" width="250"><a href="#features">✉️<br><strong>Работа с письмами</strong></a></td><td align="center" width="250"><a href="#database">💾<br><strong>Данные и связи</strong></a></td><td align="center" width="250"><a href="#technologies">🧰<br><strong>Технологии разработки</strong></a></td><td align="center" width="250"><a href="#installation">🛠️<br><strong>Установка и перенос</strong></a></td></tr>
+<tr><td align="center" width="250"><a href="#security">🔐<br><strong>Защита и сохранность</strong></a></td><td align="center" width="250"><a href="#development">🔧<br><strong>Разработка и сопровождение</strong></a></td><td align="center" width="250"><a href="#history">🕘<br><strong>История изменений</strong></a></td><td align="center" width="250"><a href="docs/INDEX.md">📚<br><strong>Документация</strong></a></td></tr>
 </table>
 
 ---
@@ -217,7 +217,7 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 <a id="installation"></a>
 
-## 📦 Установка и перенос
+## 🛠️ Установка и перенос
 
 1. Получите EXE версии 2.3.0 у владельца либо [соберите из исходников](docs/DEVELOPMENT.md).
 2. Разместите его в отдельной папке с правом записи и запустите.
@@ -238,14 +238,14 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 HTML блокирует сценарии, формы, фреймы, локальные файлы и внешние CSS. Внешние картинки загружаются по HTTP/HTTPS и могут сообщить отправителю о просмотре. Локальное прочтение, перемещение и корзина не меняют сервер; отдельная очистка IMAP требует подтверждения.
 
-Программа не использует собственный сервер активации или подписанную runtime-атрибуцию SDOCRM. [Авторство и источники](docs/ASSET_SOURCES.md) · [NOTICE](NOTICE) · [Работа с копиями](docs/OPERATIONS.md).
+[Авторство и источники](docs/ASSET_SOURCES.md) · [NOTICE](NOTICE) · [Работа с копиями](docs/OPERATIONS.md).
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
 
 <a id="development"></a>
 
-## 🛠️ Разработка и сопровождение
+## 🔧 Разработка и сопровождение
 
 Исходники: [src](src/). Сборка: `src/Собрать.ps1`, .NET 10 SDK; результат — самостоятельный Windows x64 EXE. Данные пользователя и сборочные артефакты исключены из Git.
 

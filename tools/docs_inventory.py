@@ -4,6 +4,9 @@ import hashlib, json, subprocess, sys, html
 
 ROOT=Path(__file__).resolve().parents[1]
 PURPOSE={
+'.editorconfig':'Единые кодировка, окончания строк и пробелы',
+'.gitattributes':'Правила Git для текстовых и бинарных файлов',
+'repository-style.yml':'CI для единых таблиц, ссылок и русского коммита',
 'AllMailboxCleanup.cs':'Последовательная загрузка и проверенная очистка всех IMAP-ящиков',
 'AllMailboxMain.cs':'Кнопка и интерфейс общей очистки ящиков',
 'AnalyticsForm.cs':'Аналитическая панель, периодизация, график и CSV',

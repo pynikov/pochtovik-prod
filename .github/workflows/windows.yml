@@ -27,7 +27,8 @@ jobs:
           foreach ($scenario in @('self-test','password-self-test','protocol-self-test','cleanup-self-test','all-mailbox-self-test')) {
             $resultDirectory = Join-Path $env:RUNNER_TEMP ('mailarchive-' + $scenario)
             & dotnet $assembly ('--' + $scenario) $resultDirectory
-            if ($LASTEXITCODE -ne 0) { throw ('Ошибка сценария: ' + $scenario) }
+            $scenarioExit = $LASTEXITCODE
+            Get-ChildItem -LiteralPath $resultDirectory -File -Filter '*.txt' | ForEach-Object { Get-Content -LiteralPath $_.FullName }
+            if ($scenarioExit -ne 0) { throw ('Ошибка сценария: ' + $scenario) }
             if (Test-Path -LiteralPath (Join-Path $resultDirectory 'error.txt')) { throw ('Сценарий записал ошибку: ' + $scenario) }
-            Get-ChildItem -LiteralPath $resultDirectory -File -Filter '*tests.txt' | ForEach-Object { Get-Content -LiteralPath $_.FullName }
           }

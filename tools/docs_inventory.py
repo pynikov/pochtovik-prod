@@ -92,7 +92,9 @@ def main():
     names=['docs/REPOSITORY_INVENTORY.json','docs/STRUCTURE.md','docs/FILE_CATALOG.md','docs/DOCUMENTS.json']
     for name in names:
         p=ROOT/name
-        if not p.exists():p.parent.mkdir(parents=True,exist_ok=True);p.write_text('',encoding='utf-8')
+        if not p.exists():
+            if '--check' in sys.argv:raise SystemExit('Missing generated file: '+name)
+            p.parent.mkdir(parents=True,exist_ok=True);p.write_text('',encoding='utf-8')
     mismatches=[]
     for name,value in content().items():
         p=ROOT/name

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/product-mark.svg" width="112" alt="Почтовый архив — синий почтовый ящик с красным флажком"></p>
+<p align="center"><img src="docs/assets/product-mark.svg" width="112" alt="Почтовый архив — значок почты"></p>
 <h1 align="center">Почтовый архив</h1>
 <p align="center"><strong>Письма · Поиск · Вложения · Локальный архив</strong></p>
 <p align="center"><strong>Версия 2.3.0</strong> · Почтовый клиент и архив для Windows x64</p>

@@ -57,6 +57,8 @@ Python 3 используется только для подготовки до�
 
 ```powershell
 python tools/docs_inventory.py
+python tools/render_diagrams.py
+python tools/docs_inventory.py
 python tools/docs_inventory.py --check
 python tests/documentation.py
 ```

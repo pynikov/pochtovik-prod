@@ -1,8 +1,8 @@
 {
   "branch": "main",
   "scope": "Git tracked and non-ignored candidate files; runtime excluded",
-  "paths_sha256": "6c286173ca7b2278a4e41c129e0dff1f4e7055cca75da92b8e6cd804ddecded9",
-  "file_count": 188,
+  "paths_sha256": "cdba1689b9d8a32278a877ad5e2dedeef9553f1521a2c681ee87373cd8807b0a",
+  "file_count": 189,
   "directory_count": 16,
   "files": [
     {
@@ -280,6 +280,10 @@
     {
       "path": "docs/assets/structure.svg",
       "purpose": "Обзорная SVG-графика: structure"
+    },
+    {
+      "path": "docs/assets/technologies-mobile.svg",
+      "purpose": "Обзорная SVG-графика: technologies-mobile"
     },
     {
       "path": "docs/assets/technologies.svg",
@@ -762,7 +766,7 @@
     {
       "path": ".",
       "files_direct": 5,
-      "files_recursive": 188,
+      "files_recursive": 189,
       "directories_direct": 7,
       "directories_recursive": 16
     },
@@ -783,14 +787,14 @@
     {
       "path": "docs",
       "files_direct": 20,
-      "files_recursive": 72,
+      "files_recursive": 73,
       "directories_direct": 2,
       "directories_recursive": 6
     },
     {
       "path": "docs/assets",
-      "files_direct": 7,
-      "files_recursive": 50,
+      "files_direct": 8,
+      "files_recursive": 51,
       "directories_direct": 4,
       "directories_recursive": 4
     },

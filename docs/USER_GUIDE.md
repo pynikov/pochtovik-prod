@@ -61,23 +61,23 @@ SMTP требует TLS 1.2+. После подтверждения SMTP пис�
 
 ## Каталог рабочих групп
 
-<table width="100%"><thead><tr><th align="left" width="250">Группа</th><th align="left" width="450">Команды и результат</th><th align="left" width="300">Реализация</th></tr></thead><tbody>
-<tr><td>Ящики</td><td>Добавление, настройки получения, переименование, локальное удаление</td><td><code>MainForm</code>, <code>AccountDialog</code></td></tr>
-<tr><td>Папки</td><td>Выбор, создание, переименование, удаление, дерево вложенности</td><td><code>FolderDialog</code>, <code>MailActions</code></td></tr>
-<tr><td>Поиск</td><td>Текст, отправитель, тема, вложения, даты, точный email</td><td><code>ArchiveStore.Search</code></td></tr>
-<tr><td>Метки</td><td>Избранное, теги, цвет и их фильтры</td><td><code>ClientStore</code>, <code>ClientMain</code></td></tr>
-<tr><td>Чтение</td><td>HTML, текст, EML, MSG, вложения, копирование</td><td><code>SafeHtmlView</code>, <code>MainForm</code></td></tr>
-<tr><td>Выбор</td><td>Страница, все найденные, снятие отметок, несколько строк</td><td><code>SelectionHeader</code>, <code>MainForm</code></td></tr>
-<tr><td>Прочтение</td><td>Отдельные письма, весь результат, сохранение локального статуса</td><td><code>ReadState</code>, <code>MainForm</code></td></tr>
-<tr><td>Перемещение</td><td>Локальная папка, корзина, восстановление, окончательное удаление</td><td><code>MailActions</code></td></tr>
-<tr><td>Получение</td><td>IMAP/POP3, отмена, повтор загрузки, прогресс</td><td><code>SyncService</code>, <code>NetworkIO</code></td></tr>
-<tr><td>Очистка</td><td>Один IMAP-ящик или все, проверка копии, серверное удаление</td><td><code>ServerCleanupService</code>, <code>AllMailboxCleanup</code></td></tr>
-<tr><td>Импорт</td><td>EML, MBOX, MSG, PST через Outlook</td><td><code>ImportService</code></td></tr>
-<tr><td>Отправка</td><td>Новое письмо, ответ, пересылка, черновики, SMTP</td><td><code>ComposeForm</code>, <code>SendingService</code></td></tr>
-<tr><td>Контакты</td><td>Общий и личный справочники, редактор контакта</td><td><code>ContactsForm</code>, <code>ContactEditor</code></td></tr>
-<tr><td>Правила</td><td>Условие, папка, включение, применение к старым письмам</td><td><code>RulesForm</code>, <code>RuleEditor</code></td></tr>
-<tr><td>Аналитика</td><td>Периоды, график, сводка, CSV</td><td><code>AnalyticsForm</code>, <code>ClientStore</code></td></tr>
-<tr><td>Защита</td><td>Windows DPAPI для сохранённых паролей</td><td><code>SecurityForm</code>, <code>CredentialPolicy</code></td></tr>
+<table width="100%"><thead><tr><th width="250" align="left">Группа</th><th width="250" align="left">Команды и резу<wbr>льтат</th><th width="500" align="left">Реали<wbr>зация</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="25%">Ящики</td><td align="left" valign="top" width="25%">Доба<wbr>вление, настро<wbr>йки получе<wbr>ния, переи<wbr>менова<wbr>ние, лока<wbr>льное удаление</td><td align="left" valign="top" width="50%"><code>Main<wbr>Form</code>, <code>Account<wbr>Dialog</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Папки</td><td align="left" valign="top" width="25%">Выбор, создание, переи<wbr>менова<wbr>ние, удаление, дерево вложе<wbr>нности</td><td align="left" valign="top" width="50%"><code>Folder<wbr>Dialog</code>, <code>Mail<wbr>Actions</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Поиск</td><td align="left" valign="top" width="25%">Текст, отпра<wbr>витель, тема, вложения, даты, точный email</td><td align="left" valign="top" width="50%"><code>Archive<wbr>Store.<wbr>Search</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Метки</td><td align="left" valign="top" width="25%">Избра<wbr>нное, теги, цвет и их фильтры</td><td align="left" valign="top" width="50%"><code>Client<wbr>Store</code>, <code>Client<wbr>Main</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Чтение</td><td align="left" valign="top" width="25%">HTML, текст, EML, MSG, вложения, копиро<wbr>вание</td><td align="left" valign="top" width="50%"><code>Safe<wbr>Html<wbr>View</code>, <code>Main<wbr>Form</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Выбор</td><td align="left" valign="top" width="25%">Страница, все найде<wbr>нные, снятие отметок, неско<wbr>лько строк</td><td align="left" valign="top" width="50%"><code>Sele<wbr>ction<wbr>Header</code>, <code>Main<wbr>Form</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Прочте<wbr>ние</td><td align="left" valign="top" width="25%">Отде<wbr>льные письма, весь резу<wbr>льтат, сохра<wbr>нение лока<wbr>льного статуса</td><td align="left" valign="top" width="50%"><code>Read<wbr>State</code>, <code>Main<wbr>Form</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Переме<wbr>щение</td><td align="left" valign="top" width="25%">Лока<wbr>льная папка, корзина, восста<wbr>новление, оконча<wbr>тельное удаление</td><td align="left" valign="top" width="50%"><code>Mail<wbr>Actions</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Получе<wbr>ние</td><td align="left" valign="top" width="25%">IMAP/<wbr>POP3, отмена, повтор загрузки, прогресс</td><td align="left" valign="top" width="50%"><code>Sync<wbr>Service</code>, <code>Network<wbr>IO</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Очистка</td><td align="left" valign="top" width="25%">Один IMAP-<wbr>ящик или все, проверка копии, серве<wbr>рное удаление</td><td align="left" valign="top" width="50%"><code>Server<wbr>Cleanup<wbr>Service</code>, <code>All<wbr>Mailbox<wbr>Cleanup</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Импорт</td><td align="left" valign="top" width="25%">EML, MBOX, MSG, PST через Outlook</td><td align="left" valign="top" width="50%"><code>Import<wbr>Service</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Отправка</td><td align="left" valign="top" width="25%">Новое письмо, ответ, пересы<wbr>лка, черно<wbr>вики, SMTP</td><td align="left" valign="top" width="50%"><code>Compose<wbr>Form</code>, <code>Sending<wbr>Service</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Контакты</td><td align="left" valign="top" width="25%">Общий и личный справо<wbr>чники, редактор контакта</td><td align="left" valign="top" width="50%"><code>Contacts<wbr>Form</code>, <code>Contact<wbr>Editor</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Правила</td><td align="left" valign="top" width="25%">Условие, папка, включе<wbr>ние, приме<wbr>нение к старым письмам</td><td align="left" valign="top" width="50%"><code>Rules<wbr>Form</code>, <code>Rule<wbr>Editor</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Анали<wbr>тика</td><td align="left" valign="top" width="25%">Периоды, график, сводка, CSV</td><td align="left" valign="top" width="50%"><code>Analy<wbr>tics<wbr>Form</code>, <code>Client<wbr>Store</code></td></tr>
+<tr><td align="left" valign="top" width="25%">Защита</td><td align="left" valign="top" width="25%">Windows DPAPI для сохра<wbr>нённых паролей</td><td align="left" valign="top" width="50%"><code>Security<wbr>Form</code>, <code>Crede<wbr>ntial<wbr>Policy</code></td></tr>
 </tbody></table>
 
 

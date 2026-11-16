@@ -39,13 +39,13 @@
 **Рабочий путь:** подключить ящик или импортировать файлы → сохранить письма → найти и прочитать → разложить по папкам, ответить или экспортировать. При необходимости подтверждённые сохранённые письма можно удалить с IMAP-сервера после создания и проверки полной резервной копии.
 
 <p align="center"><a href="docs/assets/workflow.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/workflow.svg"><img src="docs/assets/workflow.svg" width="1000" alt="Рабочий путь: подключение, хранение, чтение, ответ и экспорт"></picture></a></p>
-<table width="100%"><thead><tr><th align="left" width="330">Направление</th><th align="left" width="670">Что получает пользователь</th></tr></thead><tbody>
-<tr><td>Получение и импорт</td><td>IMAP и POP3; EML, MBOX/Thunderbird, MSG; PST через классический Outlook.</td></tr>
-<tr><td>Общий список</td><td>Входящие всех ящиков; остальные папки открываются отдельно.</td></tr>
-<tr><td>Чтение и поиск</td><td>Полнотекстовый поиск, HTML и текст, вложения и исходные письма.</td></tr>
-<tr><td>Порядок</td><td>Локальные папки, непрочитанные, избранное, теги, цвет и правила.</td></tr>
-<tr><td>Переписка</td><td>SMTP, ответ, пересылка, подписи, черновики и контакты.</td></tr>
-<tr><td>Хранение</td><td>Локальный архив, файлы ящиков, проверенная копия перед очисткой сервера.</td></tr>
+<table width="100%"><thead><tr><th width="330" align="left">Напра<wbr>вление</th><th width="670" align="left">Что получает пользо<wbr>ватель</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="33%">Получе<wbr>ние и импорт</td><td align="left" valign="top" width="67%">IMAP и POP3; EML, MBOX/<wbr>Thunde<wbr>rbird, MSG; PST через класси<wbr>ческий Outlook.</td></tr>
+<tr><td align="left" valign="top" width="33%">Общий список</td><td align="left" valign="top" width="67%">Входящие всех ящиков; оста<wbr>льные папки откры<wbr>ваются отдельно.</td></tr>
+<tr><td align="left" valign="top" width="33%">Чтение и поиск</td><td align="left" valign="top" width="67%">Полно<wbr>тексто<wbr>вый поиск, HTML и текст, вложения и исходные письма.</td></tr>
+<tr><td align="left" valign="top" width="33%">Порядок</td><td align="left" valign="top" width="67%">Лока<wbr>льные папки, непро<wbr>читанные, избра<wbr>нное, теги, цвет и правила.</td></tr>
+<tr><td align="left" valign="top" width="33%">Перепи<wbr>ска</td><td align="left" valign="top" width="67%">SMTP, ответ, пересы<wbr>лка, подписи, черно<wbr>вики и контакты.</td></tr>
+<tr><td align="left" valign="top" width="33%">Хранение</td><td align="left" valign="top" width="67%">Лока<wbr>льный архив, файлы ящиков, прове<wbr>ренная копия перед очисткой сервера.</td></tr>
 </tbody></table>
 
 Доступ определяется пользователем Windows и доступом к файлам. Для получения, отправки и внешних картинок нужна сеть; чтение сохранённых писем и поиск работают локально. [Все функции и ограничения](docs/USER_GUIDE.md).
@@ -55,15 +55,15 @@
 <a id="-работа-с-письмами"></a>
 
 ### Работа с письмами
-<table width="100%"><thead><tr><th align="left" width="330">Задача</th><th align="left" width="670">Действие и результат</th></tr></thead><tbody>
-<tr><td>Найти письмо</td><td>Текст, отправитель, тема, даты, вложения; точный email через контекстное меню.</td></tr>
-<tr><td>Прочитать</td><td>HTML с картинками или текст; отдельные индикаторы вложения и прочтения.</td></tr>
-<tr><td>Выбрать несколько</td><td>Чекбоксы, текущая страница либо все найденные на всех страницах.</td></tr>
-<tr><td>Отметить прочтение</td><td>Кнопки, Ctrl+Q / Ctrl+U, «Прочитать все» в текущей области.</td></tr>
-<tr><td>Разложить</td><td>Локальная папка своего ящика, избранное, теги, цвет и правила.</td></tr>
-<tr><td>Удалить локально</td><td>В «Удалённые», восстановить либо удалить навсегда после подтверждения.</td></tr>
-<tr><td>Сохранить</td><td>Вложение, EML, исходный MSG, копирование текста, аналитика CSV.</td></tr>
-<tr><td>Ответить</td><td>Новое письмо, ответ, пересылка, подпись, черновики, общий и личный справочник.</td></tr>
+<table width="100%"><thead><tr><th width="330" align="left">Задача</th><th width="670" align="left">Действие и резу<wbr>льтат</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="33%">Найти письмо</td><td align="left" valign="top" width="67%">Текст, отпра<wbr>витель, тема, даты, вложения; точный email через конте<wbr>кстное меню.</td></tr>
+<tr><td align="left" valign="top" width="33%">Прочи<wbr>тать</td><td align="left" valign="top" width="67%">HTML с карти<wbr>нками или текст; отде<wbr>льные индика<wbr>торы вложения и прочте<wbr>ния.</td></tr>
+<tr><td align="left" valign="top" width="33%">Выбрать неско<wbr>лько</td><td align="left" valign="top" width="67%">Чекбоксы, текущая страница либо все найде<wbr>нные на всех страни<wbr>цах.</td></tr>
+<tr><td align="left" valign="top" width="33%">Отметить прочте<wbr>ние</td><td align="left" valign="top" width="67%">Кнопки, Ctrl+Q / Ctrl+U, «Прочи<wbr>тать все» в текущей области.</td></tr>
+<tr><td align="left" valign="top" width="33%">Разло<wbr>жить</td><td align="left" valign="top" width="67%">Лока<wbr>льная папка своего ящика, избра<wbr>нное, теги, цвет и правила.</td></tr>
+<tr><td align="left" valign="top" width="33%">Удалить локально</td><td align="left" valign="top" width="67%">В «Удалё<wbr>нные», восста<wbr>новить либо удалить навсегда после подтве<wbr>рждения.</td></tr>
+<tr><td align="left" valign="top" width="33%">Сохра<wbr>нить</td><td align="left" valign="top" width="67%">Вложение, EML, исходный MSG, копиро<wbr>вание текста, анали<wbr>тика CSV.</td></tr>
+<tr><td align="left" valign="top" width="33%">Ответить</td><td align="left" valign="top" width="67%">Новое письмо, ответ, пересы<wbr>лка, подпись, черно<wbr>вики, общий и личный справо<wbr>чник.</td></tr>
 </tbody></table>
 <details>
 <summary><strong>✉️ Получение и очистка IMAP</strong></summary>
@@ -150,16 +150,18 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 ## 🧭 Архитектура
 
+Почтовые службы загружают и отправляют письма, архив сохраняет оригиналы, а интерфейс выполняет поиск и показывает вложения.
+
 <p align="center"><a href="docs/assets/product.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/product.svg"><img src="docs/assets/product.svg" width="1000" alt="Пользователь Windows, локальные модули и внешние почтовые сервисы"></picture></a></p>
 <p align="center"><a href="docs/assets/components.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/components.svg"><img src="docs/assets/components.svg" width="1000" alt="Каталог SQLite, оригиналы, зеркала ящиков и проверенная очистка"></picture></a></p>
 
 WinForms отвечает за основное окно и редакторы; Edge WebView2 — только за HTML-письмо. Получение и отправка обращаются к вашим почтовым серверам. Собственного веб-сервера и удалённого API у программы нет.
 
-<table width="100%"><thead><tr><th align="left" width="330">Компонент</th><th align="left" width="670">Задача</th></tr></thead><tbody>
-<tr><td>Интерфейс</td><td>Папки, список, просмотр, редакторы, прогресс и отмена.</td></tr>
-<tr><td>Почтовые операции</td><td>Получение IMAP/POP3, SMTP, импорт файлов и PST через Outlook COM.</td></tr>
-<tr><td>Хранилище</td><td>Общий каталог SQLite, FTS5, оригиналы и файлы ящиков.</td></tr>
-<tr><td>Очистка сервера</td><td>Проверенный снимок, сверка UID и удаление только подтверждённых писем.</td></tr>
+<table width="100%"><thead><tr><th width="330" align="left">Компо<wbr>нент</th><th width="670" align="left">Назна<wbr>чение</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="33%">Инте<wbr>рфейс</td><td align="left" valign="top" width="67%">Папки, список, просмотр, реда<wbr>кторы, прогресс и отмена.</td></tr>
+<tr><td align="left" valign="top" width="33%">Почтовые операции</td><td align="left" valign="top" width="67%">Получе<wbr>ние IMAP/<wbr>POP3, SMTP, импорт файлов и PST через Outlook COM.</td></tr>
+<tr><td align="left" valign="top" width="33%">Храни<wbr>лище</td><td align="left" valign="top" width="67%">Общий каталог SQLite, FTS5, ориги<wbr>налы и файлы ящиков.</td></tr>
+<tr><td align="left" valign="top" width="33%">Очистка сервера</td><td align="left" valign="top" width="67%">Прове<wbr>ренный снимок, сверка UID и удаление только подтве<wbr>рждённых писем.</td></tr>
 </tbody></table>
 
 [Полный состав компонентов и потоков](docs/ARCHITECTURE.md). Отдельной службы и автоматического расписания синхронизации нет.
@@ -173,13 +175,15 @@ WinForms отвечает за основное окно и редакторы; 
 
 ## 📂 Структура проекта
 
+Исходники WinForms и проверки находятся в `src/`. Папки `docs/` и `screenshots/` содержат руководства и снимки окон.
+
 <p align="center"><a href="docs/assets/structure.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/structure.svg"><img src="docs/assets/structure.svg" width="1000" alt="Состав ветки main: исходники, документация, снимки и инструменты проверки"></picture></a></p>
-<table width="100%"><thead><tr><th align="left" width="330">Каталог</th><th align="left" width="670">Назначение</th></tr></thead><tbody>
-<tr><td><code>src/</code></td><td>C#-приложение, встроенные проверки, знак и сценарий сборки.</td></tr>
-<tr><td><code>docs/</code></td><td>Инструкции, схемы, модель данных и полные реестры.</td></tr>
-<tr><td><code>screenshots/2.3.0/</code></td><td>Оригинальные экраны с вымышленными данными.</td></tr>
-<tr><td><code>tools/ · tests/ · .github/</code></td><td>Генераторы документации, проверки и GitHub Actions.</td></tr>
-<tr><td><code>Лицензии/ · NOTICE</code></td><td>Уведомления компонентов и сведения об авторстве.</td></tr>
+<table width="100%"><thead><tr><th width="330" align="left">Путь</th><th width="670" align="left">Назна<wbr>чение</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="33%"><code>src/</code></td><td align="left" valign="top" width="67%">C#-<wbr>прило<wbr>жение, встрое<wbr>нные проверки, знак и сценарий сборки.</td></tr>
+<tr><td align="left" valign="top" width="33%"><code>docs/</code></td><td align="left" valign="top" width="67%">Инстру<wbr>кции, схемы, модель данных и полные реестры.</td></tr>
+<tr><td align="left" valign="top" width="33%"><code>scree<wbr>nshots/<wbr>2.3.0/</code></td><td align="left" valign="top" width="67%">Ориги<wbr>нальные экраны с вымы<wbr>шленными данными.</td></tr>
+<tr><td align="left" valign="top" width="33%"><code>tools/ · tests/ · .github/</code></td><td align="left" valign="top" width="67%">Генера<wbr>торы докуме<wbr>нтации, проверки и Git<wbr>Hub Actions.</td></tr>
+<tr><td align="left" valign="top" width="33%"><code>Лицензии/ · NOTICE</code></td><td align="left" valign="top" width="67%">Уведо<wbr>мления компо<wbr>нентов и сведения об авто<wbr>рстве.</td></tr>
 </tbody></table>
 <details>
 <summary><strong>📂 Полное дерево и назначение каждого файла</strong></summary>
@@ -215,22 +219,28 @@ WinForms отвечает за основное окно и редакторы; 
 
 ## 🧰 Технологии
 
-<p align="center"><a href="docs/assets/technologies.svg"><img src="docs/assets/technologies.svg" width="1000" alt="C#, .NET, SQLite, Windows; Git и GitHub как средства разработки"></a></p>
-<table width="100%"><thead><tr><th align="left" width="250">Технология / компонент</th><th align="left" width="450">Версия</th><th align="left" width="300">Применение</th></tr></thead><tbody>
-<tr><td>C# / .NET</td><td>10.0.14 runtime</td><td>WinForms; самостоятельная Windows x64-публикация.</td></tr>
-<tr><td>SDK .NET</td><td>10.0.404</td><td>Сборка и публикация, пользователю не нужен.</td></tr>
-<tr><td>Microsoft.Web.WebView2</td><td>1.0.4314.35</td><td>HTML-предпросмотр; нужен отдельный WebView2 Runtime.</td></tr>
-<tr><td>MailKit / MimeKit</td><td>4.18.2</td><td>IMAP, POP3, SMTP и MIME.</td></tr>
-<tr><td>Microsoft.Data.Sqlite</td><td>10.0.14</td><td>SQLite и полнотекстовый индекс FTS5.</td></tr>
-<tr><td>MsgReader</td><td>6.2.0</td><td>Импорт Outlook MSG.</td></tr>
-<tr><td>HtmlAgilityPack</td><td>1.13.1</td><td>Разбор и очистка HTML.</td></tr>
-</tbody></table>
+Программа на C# и .NET показывает письма в Windows Forms и хранит локальный каталог с полнотекстовым поиском в SQLite.
+
+<p align="center"><picture>
+  <source media="(max-width:600px)" srcset="docs/assets/technologies-mobile.svg">
+  <img src="docs/assets/technologies.svg" width="1028" alt="Технологии проекта">
+</picture></p>
+
 <details>
-<summary><strong>🧰 Все пакеты и лицензии</strong></summary>
+<summary>Применение технологий</summary>
 
-[Полный список: 18 пакетов](docs/DEPENDENCIES.md) · [Машинный состав](docs/DEPENDENCIES.json) · [Уведомления](Лицензии/). Прямые версии заданы в проекте; отдельного NuGet lock-файла нет.
+<table width="100%">
+<thead><tr><th width="330" align="left">Техно<wbr>логия</th><th width="670" align="left">Приме<wbr>нение</th></tr></thead>
+<tbody>
+<tr><td align="left" valign="top" width="33%">C#</td><td align="left" valign="top" width="67%">Инте<wbr>рфейс почто<wbr>вого клиента, импорт и обрабо<wbr>тка писем.</td></tr>
+<tr><td align="left" valign="top" width="33%">.<wbr>NET</td><td align="left" valign="top" width="67%">Само<wbr>стояте<wbr>льная сборка для Windows x64 со средой .<wbr>NET 10.0.14.</td></tr>
+<tr><td align="left" valign="top" width="33%">Windows</td><td align="left" valign="top" width="67%">Окна прило<wbr>жения на Windows Forms и защита сохра<wbr>нённых паролей через DPAPI.</td></tr>
+<tr><td align="left" valign="top" width="33%">SQLite</td><td align="left" valign="top" width="67%">Лока<wbr>льный каталог писем и индекс FTS5 через Micro<wbr>soft.<wbr>Data.<wbr>Sqlite.</td></tr>
+<tr><td align="left" valign="top" width="33%">Git</td><td align="left" valign="top" width="67%">Хранение исхо<wbr>дников, тегов и истории выпусков.</td></tr>
+<tr><td align="left" valign="top" width="33%">Git<wbr>Hub</td><td align="left" valign="top" width="67%">Публи<wbr>кация ZIP в Releases и проверки через Git<wbr>Hub Actions.</td></tr>
+</tbody>
+</table>
 
-Локальные логотипы Devicon: MIT; закреплённая редакция и [источники графики](docs/ASSET_SOURCES.md). Git/GitHub — средства разработки, Python — только документация.
 </details>
 
 <p align="right"><a href="#sections">↑ К разделам</a></p>
@@ -242,6 +252,8 @@ WinForms отвечает за основное окно и редакторы; 
 <a id="-данные-и-связи"></a>
 
 ## 💾 Данные и хранение
+
+Каталог SQLite связывает письма и вложения с оригиналами сообщений. Файлы ящиков и резервные копии хранятся отдельно от программы.
 
 <a id="security"></a>
 
@@ -259,12 +271,12 @@ HTML блокирует сценарии, формы, фреймы, локаль
 
 Общий каталог содержит 18 таблиц SQLite: 13 обычных, одну виртуальную FTS5 и четыре внутренних таблицы индекса. Файл ящика содержит отдельную схему с BLOB-оригиналами. Обзор выше показывает основные связи, а не всю базу.
 
-<table width="100%"><thead><tr><th align="left" width="330">Данные</th><th align="left" width="670">Расположение и назначение</th></tr></thead><tbody>
-<tr><td>Общий архив</td><td><code>Данные/Архив/archive.sqlite</code>: настройки, письма, черновики, метки и индекс.</td></tr>
-<tr><td>Оригиналы</td><td><code>objects/</code>: MIME/MSG; вложения хранятся внутри оригиналов.</td></tr>
-<tr><td>Файлы ящиков</td><td><code>Ящики/mailbox-ID.sqlite</code>: поисковые записи и оригиналы BLOB, без пароля подключения.</td></tr>
-<tr><td>Рабочие файлы</td><td><code>staging/</code>, <code>view.json</code>, <code>operations.log</code>.</td></tr>
-<tr><td>Резервные снимки</td><td><code>Данные/Резервные копии/</code>: весь архив и журналы очистки.</td></tr>
+<table width="100%"><thead><tr><th width="330" align="left">Данные</th><th width="670" align="left">Распо<wbr>ложение и назна<wbr>чение</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="33%">Общий архив</td><td align="left" valign="top" width="67%"><code>Данные/<wbr>Архив/<wbr>archive.<wbr>sqlite</code>: настро<wbr>йки, письма, черно<wbr>вики, метки и индекс.</td></tr>
+<tr><td align="left" valign="top" width="33%">Ориги<wbr>налы</td><td align="left" valign="top" width="67%"><code>objects/</code>: MIME/<wbr>MSG; вложения хранятся внутри ориги<wbr>налов.</td></tr>
+<tr><td align="left" valign="top" width="33%">Файлы ящиков</td><td align="left" valign="top" width="67%"><code>Ящики/<wbr>mailbox-<wbr>ID.<wbr>sqlite</code>: поиско<wbr>вые записи и ориги<wbr>налы BLOB, без пароля подклю<wbr>чения.</td></tr>
+<tr><td align="left" valign="top" width="33%">Рабочие файлы</td><td align="left" valign="top" width="67%"><code>staging/</code>, <code>view.<wbr>json</code>, <code>opera<wbr>tions.<wbr>log</code>.</td></tr>
+<tr><td align="left" valign="top" width="33%">Резе<wbr>рвные снимки</td><td align="left" valign="top" width="67%"><code>Данные/Резервные копии/</code>: весь архив и журналы очистки.</td></tr>
 </tbody></table>
 
 [Полный каталог таблиц и столбцов](docs/DATABASE.md) · [Общая SQL-схема](docs/schema/main.sql) · [Схема файла ящика](docs/schema/mailbox.sql). Физические FK и логические ссылки различены. Для переноса нужен весь архив, а не одна база.
@@ -278,11 +290,13 @@ HTML блокирует сценарии, формы, фреймы, локаль
 
 ## 🕘 История изменений
 
-<table width="100%"><thead><tr><th align="left" width="170">Версия</th><th align="left" width="200">Дата</th><th align="left" width="630">Изменения</th></tr></thead><tbody>
-<tr><td>2.3.0</td><td>15.11.2026</td><td>HTML-картинки и стили, входящие всех ящиков, счётчики непрочитанных и исправления списка/импорта.</td></tr>
-<tr><td>2.2.0</td><td>Не зафиксирована</td><td>Последовательное скачивание и проверенная очистка всех IMAP-ящиков.</td></tr>
-<tr><td>2.1.0</td><td>Не зафиксирована</td><td>Единые заголовки, значок и улучшения редакторов.</td></tr>
-<tr><td>2.0.1 / 2.0</td><td>Не зафиксирована</td><td>Прочтение, мини-клиент, отправка, контакты, правила и аналитика.</td></tr>
+По версии выпуска можно найти изменения в импорте, поиске, отправке и резервном копировании писем.
+
+<table width="100%"><thead><tr><th width="250" align="left">Версия</th><th width="250" align="left">Дата</th><th width="500" align="left">Измене<wbr>ния</th></tr></thead><tbody>
+<tr><td align="right" valign="top" width="25%">2.3.0</td><td align="right" valign="top" width="25%">15.11.2026</td><td align="left" valign="top" width="50%">HTML-<wbr>картинки и стили, входящие всех ящиков, счётчики непро<wbr>читанных и испра<wbr>вления списка/<wbr>импорта.</td></tr>
+<tr><td align="right" valign="top" width="25%">2.2.0</td><td align="left" valign="top" width="25%">Не зафи<wbr>ксиро<wbr>вана</td><td align="left" valign="top" width="50%">После<wbr>довате<wbr>льное скачи<wbr>вание и прове<wbr>ренная очистка всех IMAP-<wbr>ящиков.</td></tr>
+<tr><td align="right" valign="top" width="25%">2.1.0</td><td align="left" valign="top" width="25%">Не зафи<wbr>ксиро<wbr>вана</td><td align="left" valign="top" width="50%">Единые заголо<wbr>вки, значок и улучше<wbr>ния реда<wbr>кторов.</td></tr>
+<tr><td align="left" valign="top" width="25%">2.0.1 / 2.0</td><td align="left" valign="top" width="25%">Не зафи<wbr>ксиро<wbr>вана</td><td align="left" valign="top" width="50%">Прочте<wbr>ние, мини-<wbr>клиент, отправка, контакты, правила и анали<wbr>тика.</td></tr>
 </tbody></table>
 
 [Полная сохранённая история функций и редакций документации](docs/CHANGELOG.md).
@@ -294,6 +308,8 @@ HTML блокирует сценарии, формы, фреймы, локаль
 <a id="docs"></a>
 
 ## 📚 Документация
+
+Выберите руководство для работы с приложением, сборки из исходников или сопровождения.
 
 [Оглавление руководств](docs/INDEX.md)
 

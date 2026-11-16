@@ -4,21 +4,21 @@
 
 Все рабочие окна принадлежат локальному пользователю Windows. Веб-ролей и отдельного административного кабинета нет. Основное окно и 13 групп диалогов перечислены по точкам создания форм, а не по числу файлов. Повторные состояния одного окна не объявляются отдельными кабинетами.
 
-<table width="100%"><thead><tr><th align="left" width="250">Окно / группа</th><th align="left" width="450">Функции и состояния</th><th align="left" width="300">Реализация</th></tr></thead><tbody>
-<tr><td>Главное окно</td><td>Дерево, входящие, фильтры, список, HTML/текст, действия</td><td>MainForm.cs · ClientMain.cs</td></tr>
-<tr><td>Ящик</td><td>Добавление и редактирование получения; ошибка адреса или порта</td><td>Dialogs.cs</td></tr>
-<tr><td>Импорт</td><td>Выбор ящика и EML/MBOX/MSG/PST; без ящиков кнопки недоступны</td><td>Dialogs.cs</td></tr>
-<tr><td>Папка</td><td>Выбор назначения, создание локальной папки</td><td>FolderDialog.cs</td></tr>
-<tr><td>Текстовое имя</td><td>Название папки, тег или фильтр; правила пустого значения зависят от назначения</td><td>NameDialog.cs</td></tr>
-<tr><td>SMTP</td><td>Отправитель, TLS, подпись, отдельный SMTP-пароль</td><td>ClientDialogs.cs</td></tr>
-<tr><td>Контакты</td><td>Общий и отдельный справочник, добавление/правка/удаление</td><td>ClientDialogs.cs</td></tr>
-<tr><td>Контакт</td><td>Имя, email и примечание; проверка дубликата</td><td>ClientDialogs.cs</td></tr>
-<tr><td>Правила</td><td>Список, включение, создание, удаление, применение</td><td>ClientDialogs.cs</td></tr>
-<tr><td>Правило</td><td>Условие, папка текущего ящика, применение к старым письмам</td><td>ClientDialogs.cs</td></tr>
-<tr><td>Письмо</td><td>Новая запись, ответ, пересылка, черновик, ошибка адресата, неизвестный результат</td><td>ComposeForm.cs</td></tr>
-<tr><td>Аналитика</td><td>Пустой / заполненный период, месяцы, кварталы, годы, CSV</td><td>AnalyticsForm.cs</td></tr>
-<tr><td>Безопасность</td><td>Переносимый формат и защита паролей Windows</td><td>CredentialPolicy.cs</td></tr>
-<tr><td>Черновики и результаты</td><td>Список draft/sending/failed/unknown, повторное открытие редактора</td><td>ClientMain.cs · ShowDrafts</td></tr>
+<table width="100%"><thead><tr><th width="250" align="left">Окно / группа</th><th width="250" align="left">Функции и состоя<wbr>ния</th><th width="500" align="left">Реали<wbr>зация</th></tr></thead><tbody>
+<tr><td align="left" valign="top" width="25%">Главное окно</td><td align="left" valign="top" width="25%">Дерево, входящие, фильтры, список, HTML/<wbr>текст, действия</td><td align="left" valign="top" width="50%">Main<wbr>Form.<wbr>cs · Client<wbr>Main.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Ящик</td><td align="left" valign="top" width="25%">Доба<wbr>вление и реда<wbr>ктиро<wbr>вание получе<wbr>ния; ошибка адреса или порта</td><td align="left" valign="top" width="50%">Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Импорт</td><td align="left" valign="top" width="25%">Выбор ящика и EML/<wbr>MBOX/<wbr>MSG/<wbr>PST; без ящиков кнопки недо<wbr>ступны</td><td align="left" valign="top" width="50%">Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Папка</td><td align="left" valign="top" width="25%">Выбор назна<wbr>чения, создание лока<wbr>льной папки</td><td align="left" valign="top" width="50%">Folder<wbr>Dialog.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Тексто<wbr>вое имя</td><td align="left" valign="top" width="25%">Название папки, тег или фильтр; правила пустого значения зависят от назна<wbr>чения</td><td align="left" valign="top" width="50%">Name<wbr>Dialog.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">SMTP</td><td align="left" valign="top" width="25%">Отпра<wbr>витель, TLS, подпись, отде<wbr>льный SMTP-<wbr>пароль</td><td align="left" valign="top" width="50%">Client<wbr>Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Контакты</td><td align="left" valign="top" width="25%">Общий и отде<wbr>льный справо<wbr>чник, доба<wbr>вление/<wbr>правка/<wbr>удаление</td><td align="left" valign="top" width="50%">Client<wbr>Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Контакт</td><td align="left" valign="top" width="25%">Имя, email и приме<wbr>чание; проверка дубли<wbr>ката</td><td align="left" valign="top" width="50%">Client<wbr>Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Правила</td><td align="left" valign="top" width="25%">Список, включе<wbr>ние, создание, удаление, приме<wbr>нение</td><td align="left" valign="top" width="50%">Client<wbr>Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Правило</td><td align="left" valign="top" width="25%">Условие, папка текущего ящика, приме<wbr>нение к старым письмам</td><td align="left" valign="top" width="50%">Client<wbr>Dialogs.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Письмо</td><td align="left" valign="top" width="25%">Новая запись, ответ, пересы<wbr>лка, черновик, ошибка адресата, неизве<wbr>стный резу<wbr>льтат</td><td align="left" valign="top" width="50%">Compose<wbr>Form.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Анали<wbr>тика</td><td align="left" valign="top" width="25%">Пустой / запо<wbr>лненный период, месяцы, кварталы, годы, CSV</td><td align="left" valign="top" width="50%">Analy<wbr>tics<wbr>Form.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Безопа<wbr>сность</td><td align="left" valign="top" width="25%">Перено<wbr>симый формат и защита паролей Windows</td><td align="left" valign="top" width="50%">Crede<wbr>ntial<wbr>Policy.<wbr>cs</td></tr>
+<tr><td align="left" valign="top" width="25%">Черно<wbr>вики и резу<wbr>льтаты</td><td align="left" valign="top" width="25%">Список draft/<wbr>sending/<wbr>failed/<wbr>unknown, повто<wbr>рное открытие реда<wbr>ктора</td><td align="left" valign="top" width="50%">Client<wbr>Main.<wbr>cs · Show<wbr>Drafts</td></tr>
 </tbody></table>
 
 ## Состояния и границы покрытия

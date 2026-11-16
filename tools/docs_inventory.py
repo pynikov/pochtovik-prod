@@ -10,7 +10,6 @@ PURPOSE={
 'TESTING.md':'Среды, команды, результаты и границы воспроизводимых проверок',
 '.editorconfig':'Единые кодировка, окончания строк и пробелы',
 '.gitattributes':'Правила Git для текстовых и бинарных файлов',
-'repository-style.yml':'CI для единых таблиц, ссылок и русского коммита',
 'AllMailboxCleanup.cs':'Последовательная загрузка и проверенная очистка всех IMAP-ящиков',
 'AllMailboxMain.cs':'Кнопка и интерфейс общей очистки ящиков',
 'AnalyticsForm.cs':'Аналитическая панель, периодизация, график и CSV',
@@ -62,6 +61,10 @@ def files():
     raw=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z','--cached','--others','--exclude-standard'])
     return sorted({s.decode('utf-8') for s in raw.split(b'\0') if s and (ROOT/s.decode('utf-8')).is_file()})
 def describe(path):
+    if '/menu/' in str(path).replace('\\','/') and str(path).endswith('.svg'):
+        import xml.etree.ElementTree as ET
+        _menu_title = ET.fromstring((ROOT/str(path)).read_bytes()).find('{http://www.w3.org/2000/svg}title')
+        return ('Мобильная графическая кнопка: ' if str(path).endswith('-mobile.svg') else 'Графическая кнопка: ') + (_menu_title.text or '')
     p=PurePosixPath(path)
     if p.name in PURPOSE:return PURPOSE[p.name]
     if path.startswith('src/') and p.name.endswith('Tests.cs'):return 'Изолированные проверки: '+p.stem.replace('Tests','')
@@ -90,7 +93,7 @@ def content():
     structure='# Структура репозитория\n\n[Индекс](INDEX.md) · [Каждый файл и назначение](FILE_CATALOG.md)\n\n'+f'Ветка `main`: **{len(paths)} файлов, {len(dirs)} каталогов**, корень отдельно. Состав определяется путями Git, а не размером рабочей папки. Идентификатор дерева путей: `{path_hash}`. Сам Git-коммит меняется после обновления реестра; этот идентификатор позволяет сверить состав без самоссылки на ещё не созданный коммит.\n\nРабочие базы, письма, настройки пользователя, секреты, `bin`, `obj`, EXE и результаты тестов исключены. В таблице «Прямо» — только непосредственные элементы; «Всего» — все вложенные элементы. Корень — строка реестра, а не дополнительный каталог.\n\n'
     structure+=table(['Каталог','Файлов прямо / всего','Каталогов прямо / всего'],[[f'<code>{html.escape(e["path"])}</code>',f'{e["files_direct"]} / {e["files_recursive"]}',f'{e["directories_direct"]} / {e["directories_recursive"]}'] for e in entries],[650,175,175])
     catalog='# Назначение всех файлов\n\n[Индекс](INDEX.md) · [Каталоги и количества](STRUCTURE.md)\n\n'+f'{len(paths)} файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.\n\n'
-    catalog+=table(['Файл','Назначение'],[[f'<a href="../{html.escape(f)}"><code>{html.escape(f)}</code></a>',html.escape(describe(f))] for f in paths],[480,520])
+    catalog+=table(['Файл','Назначение'],[[f'<a href="../{html.escape(f)}"><code>{html.escape(f)}</code></a>',html.escape(describe(f))] for f in paths],[330,670])
     checks={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in paths if (f=='NOTICE' or f.endswith(('.md','.sql')) or f.startswith('docs/') and f.endswith('.json')) and f not in {'docs/DOCUMENTS.json','docs/REPOSITORY_INVENTORY.json','docs/STRUCTURE.md','docs/FILE_CATALOG.md'}}
     checks.update({'docs/STRUCTURE.md':hashlib.sha256(structure.encode()).hexdigest(),'docs/FILE_CATALOG.md':hashlib.sha256(catalog.encode()).hexdigest()})
     return {'docs/REPOSITORY_INVENTORY.json':json.dumps(payload,ensure_ascii=False,indent=2)+'\n','docs/STRUCTURE.md':structure,'docs/FILE_CATALOG.md':catalog,'docs/DOCUMENTS.json':json.dumps(checks,ensure_ascii=False,indent=2)+'\n'}

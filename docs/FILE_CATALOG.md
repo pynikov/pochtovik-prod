@@ -2,17 +2,15 @@
 
 [Индекс](INDEX.md) · [Каталоги и количества](STRUCTURE.md)
 
-166 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
+187 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
 
-<table width="100%"><thead><tr><th align="left" width="480">Файл</th><th align="left" width="520">Назначение</th></tr></thead><tbody>
+<table width="100%"><thead><tr><th align="left" width="330">Файл</th><th align="left" width="670">Назначение</th></tr></thead><tbody>
 <tr><td><a href="../.editorconfig"><code>.editorconfig</code></a></td><td>Единые кодировка, окончания строк и пробелы</td></tr>
 <tr><td><a href="../.gitattributes"><code>.gitattributes</code></a></td><td>Правила Git для текстовых и бинарных файлов</td></tr>
 <tr><td><a href="../.github/workflows/documentation.yml"><code>.github/workflows/documentation.yml</code></a></td><td>GitHub Actions для документационных проверок</td></tr>
 <tr><td><a href="../.github/workflows/publication.yml"><code>.github/workflows/publication.yml</code></a></td><td>CI проверки секретов с проверенной версией Gitleaks</td></tr>
-
 <tr><td><a href="../.github/workflows/windows.yml"><code>.github/workflows/windows.yml</code></a></td><td>CI сборки Windows и изолированных почтовых сценариев</td></tr>
 <tr><td><a href="../.gitignore"><code>.gitignore</code></a></td><td>Исключения писем, баз, секретов и результатов сборки</td></tr>
-
 <tr><td><a href="../NOTICE"><code>NOTICE</code></a></td><td>Единые сведения WDSR о правообладателе и разработчике</td></tr>
 <tr><td><a href="../README.md"><code>README.md</code></a></td><td>Главный обзор продукта, экранов, возможностей и навигация</td></tr>
 <tr><td><a href="../docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a></td><td>Компоненты, сетевые потоки и фоновые задачи</td></tr>
@@ -43,6 +41,30 @@
 <tr><td><a href="../docs/assets/logos/github-original.svg"><code>docs/assets/logos/github-original.svg</code></a></td><td>Локальный оригинал Devicon / лицензионное уведомление</td></tr>
 <tr><td><a href="../docs/assets/logos/sqlite-original.svg"><code>docs/assets/logos/sqlite-original.svg</code></a></td><td>Локальный оригинал Devicon / лицензионное уведомление</td></tr>
 <tr><td><a href="../docs/assets/logos/windows11-original.svg"><code>docs/assets/logos/windows11-original.svg</code></a></td><td>Локальный оригинал Devicon / лицензионное уведомление</td></tr>
+<tr><td><a href="../docs/assets/menu/01-mobile.svg"><code>docs/assets/menu/01-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 📌 Описание приложения</td></tr>
+<tr><td><a href="../docs/assets/menu/01.svg"><code>docs/assets/menu/01.svg</code></a></td><td>Графическая кнопка: 📌 Описание приложения</td></tr>
+<tr><td><a href="../docs/assets/menu/02-mobile.svg"><code>docs/assets/menu/02-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 💻 Основные экраны</td></tr>
+<tr><td><a href="../docs/assets/menu/02.svg"><code>docs/assets/menu/02.svg</code></a></td><td>Графическая кнопка: 💻 Основные экраны</td></tr>
+<tr><td><a href="../docs/assets/menu/03-mobile.svg"><code>docs/assets/menu/03-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 🧭 Архитектура</td></tr>
+<tr><td><a href="../docs/assets/menu/03.svg"><code>docs/assets/menu/03.svg</code></a></td><td>Графическая кнопка: 🧭 Архитектура</td></tr>
+<tr><td><a href="../docs/assets/menu/04-mobile.svg"><code>docs/assets/menu/04-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 📂 Структура проекта</td></tr>
+<tr><td><a href="../docs/assets/menu/04.svg"><code>docs/assets/menu/04.svg</code></a></td><td>Графическая кнопка: 📂 Структура проекта</td></tr>
+<tr><td><a href="../docs/assets/menu/05-mobile.svg"><code>docs/assets/menu/05-mobile.svg</code></a></td><td>Мобильная графическая кнопка: ✉️ Работа с письмами</td></tr>
+<tr><td><a href="../docs/assets/menu/05.svg"><code>docs/assets/menu/05.svg</code></a></td><td>Графическая кнопка: ✉️ Работа с письмами</td></tr>
+<tr><td><a href="../docs/assets/menu/06-mobile.svg"><code>docs/assets/menu/06-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 🧰 Технологии</td></tr>
+<tr><td><a href="../docs/assets/menu/06.svg"><code>docs/assets/menu/06.svg</code></a></td><td>Графическая кнопка: 🧰 Технологии</td></tr>
+<tr><td><a href="../docs/assets/menu/07-mobile.svg"><code>docs/assets/menu/07-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 💾 Данные и связи</td></tr>
+<tr><td><a href="../docs/assets/menu/07.svg"><code>docs/assets/menu/07.svg</code></a></td><td>Графическая кнопка: 💾 Данные и связи</td></tr>
+<tr><td><a href="../docs/assets/menu/08-mobile.svg"><code>docs/assets/menu/08-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 🛠️ Установка и обновление</td></tr>
+<tr><td><a href="../docs/assets/menu/08.svg"><code>docs/assets/menu/08.svg</code></a></td><td>Графическая кнопка: 🛠️ Установка и обновление</td></tr>
+<tr><td><a href="../docs/assets/menu/09-mobile.svg"><code>docs/assets/menu/09-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 🔐 Защита и сохранность</td></tr>
+<tr><td><a href="../docs/assets/menu/09.svg"><code>docs/assets/menu/09.svg</code></a></td><td>Графическая кнопка: 🔐 Защита и сохранность</td></tr>
+<tr><td><a href="../docs/assets/menu/10-mobile.svg"><code>docs/assets/menu/10-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 🔧 Разработка и сопровождение</td></tr>
+<tr><td><a href="../docs/assets/menu/10.svg"><code>docs/assets/menu/10.svg</code></a></td><td>Графическая кнопка: 🔧 Разработка и сопровождение</td></tr>
+<tr><td><a href="../docs/assets/menu/11-mobile.svg"><code>docs/assets/menu/11-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 🕘 История изменений</td></tr>
+<tr><td><a href="../docs/assets/menu/11.svg"><code>docs/assets/menu/11.svg</code></a></td><td>Графическая кнопка: 🕘 История изменений</td></tr>
+<tr><td><a href="../docs/assets/menu/12-mobile.svg"><code>docs/assets/menu/12-mobile.svg</code></a></td><td>Мобильная графическая кнопка: 📚 Документация</td></tr>
+<tr><td><a href="../docs/assets/menu/12.svg"><code>docs/assets/menu/12.svg</code></a></td><td>Графическая кнопка: 📚 Документация</td></tr>
 <tr><td><a href="../docs/assets/mobile/components.svg"><code>docs/assets/mobile/components.svg</code></a></td><td>Вертикальная схема для узкого экрана: components</td></tr>
 <tr><td><a href="../docs/assets/mobile/er.svg"><code>docs/assets/mobile/er.svg</code></a></td><td>Вертикальная схема для узкого экрана: er</td></tr>
 <tr><td><a href="../docs/assets/mobile/product.svg"><code>docs/assets/mobile/product.svg</code></a></td><td>Вертикальная схема для узкого экрана: product</td></tr>
@@ -135,7 +157,6 @@
 <tr><td><a href="../src/Собрать.ps1"><code>src/Собрать.ps1</code></a></td><td>Публикация самостоятельного Release EXE в корень checkout</td></tr>
 <tr><td><a href="../tests/documentation.py"><code>tests/documentation.py</code></a></td><td>Проверки документации, связей, графики, состава и реестров</td></tr>
 <tr><td><a href="../tools/check_publication.py"><code>tools/check_publication.py</code></a></td><td>Проверка секретов в Git и публикуемых файлах</td></tr>
-
 <tr><td><a href="../tools/docs_inventory.py"><code>tools/docs_inventory.py</code></a></td><td>Полный реестр Git-файлов, каталогов и контрольных сумм документов</td></tr>
 <tr><td><a href="../tools/render_diagrams.py"><code>tools/render_diagrams.py</code></a></td><td>Воспроизводимое построение настольных и вертикальных SVG-схем</td></tr>
 <tr><td><a href="../Лицензии/BouncyCastle.Cryptography-LICENSE.md"><code>Лицензии/BouncyCastle.Cryptography-LICENSE.md</code></a></td><td>Уведомление, лицензия или перечень сторонних компонентов</td></tr>

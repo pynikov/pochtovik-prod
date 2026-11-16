@@ -1,9 +1,9 @@
 {
   "branch": "main",
   "scope": "Git tracked and non-ignored candidate files; runtime excluded",
-  "paths_sha256": "ebb1b80b103a30cb95542a6be255e3ab7ce27bc8eefad4797fb176265794459e",
-  "file_count": 166,
-  "directory_count": 15,
+  "paths_sha256": "f110c112dcccf4de585f1e07f11bd7ccc8b20e2e4a314a0a33d215deaf8b9dc9",
+  "file_count": 187,
+  "directory_count": 16,
   "files": [
     {
       "path": ".editorconfig",
@@ -148,6 +148,102 @@
     {
       "path": "docs/assets/logos/windows11-original.svg",
       "purpose": "Локальный оригинал Devicon / лицензионное уведомление"
+    },
+    {
+      "path": "docs/assets/menu/01-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 📌 Описание приложения"
+    },
+    {
+      "path": "docs/assets/menu/01.svg",
+      "purpose": "Графическая кнопка: 📌 Описание приложения"
+    },
+    {
+      "path": "docs/assets/menu/02-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 💻 Основные экраны"
+    },
+    {
+      "path": "docs/assets/menu/02.svg",
+      "purpose": "Графическая кнопка: 💻 Основные экраны"
+    },
+    {
+      "path": "docs/assets/menu/03-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 🧭 Архитектура"
+    },
+    {
+      "path": "docs/assets/menu/03.svg",
+      "purpose": "Графическая кнопка: 🧭 Архитектура"
+    },
+    {
+      "path": "docs/assets/menu/04-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 📂 Структура проекта"
+    },
+    {
+      "path": "docs/assets/menu/04.svg",
+      "purpose": "Графическая кнопка: 📂 Структура проекта"
+    },
+    {
+      "path": "docs/assets/menu/05-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: ✉️ Работа с письмами"
+    },
+    {
+      "path": "docs/assets/menu/05.svg",
+      "purpose": "Графическая кнопка: ✉️ Работа с письмами"
+    },
+    {
+      "path": "docs/assets/menu/06-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 🧰 Технологии"
+    },
+    {
+      "path": "docs/assets/menu/06.svg",
+      "purpose": "Графическая кнопка: 🧰 Технологии"
+    },
+    {
+      "path": "docs/assets/menu/07-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 💾 Данные и связи"
+    },
+    {
+      "path": "docs/assets/menu/07.svg",
+      "purpose": "Графическая кнопка: 💾 Данные и связи"
+    },
+    {
+      "path": "docs/assets/menu/08-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 🛠️ Установка и обновление"
+    },
+    {
+      "path": "docs/assets/menu/08.svg",
+      "purpose": "Графическая кнопка: 🛠️ Установка и обновление"
+    },
+    {
+      "path": "docs/assets/menu/09-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 🔐 Защита и сохранность"
+    },
+    {
+      "path": "docs/assets/menu/09.svg",
+      "purpose": "Графическая кнопка: 🔐 Защита и сохранность"
+    },
+    {
+      "path": "docs/assets/menu/10-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 🔧 Разработка и сопровождение"
+    },
+    {
+      "path": "docs/assets/menu/10.svg",
+      "purpose": "Графическая кнопка: 🔧 Разработка и сопровождение"
+    },
+    {
+      "path": "docs/assets/menu/11-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 🕘 История изменений"
+    },
+    {
+      "path": "docs/assets/menu/11.svg",
+      "purpose": "Графическая кнопка: 🕘 История изменений"
+    },
+    {
+      "path": "docs/assets/menu/12-mobile.svg",
+      "purpose": "Мобильная графическая кнопка: 📚 Документация"
+    },
+    {
+      "path": "docs/assets/menu/12.svg",
+      "purpose": "Графическая кнопка: 📚 Документация"
     },
     {
       "path": "docs/assets/mobile/components.svg",
@@ -661,43 +757,50 @@
   "directories": [
     {
       "path": ".",
-      "files_direct": 6,
-      "files_recursive": 166,
+      "files_direct": 5,
+      "files_recursive": 187,
       "directories_direct": 7,
-      "directories_recursive": 15
+      "directories_recursive": 16
     },
     {
       "path": ".github",
       "files_direct": 0,
-      "files_recursive": 4,
+      "files_recursive": 3,
       "directories_direct": 1,
       "directories_recursive": 1
     },
     {
       "path": ".github/workflows",
-      "files_direct": 4,
-      "files_recursive": 4,
+      "files_direct": 3,
+      "files_recursive": 3,
       "directories_direct": 0,
       "directories_recursive": 0
     },
     {
       "path": "docs",
       "files_direct": 19,
-      "files_recursive": 47,
+      "files_recursive": 71,
       "directories_direct": 2,
-      "directories_recursive": 5
+      "directories_recursive": 6
     },
     {
       "path": "docs/assets",
       "files_direct": 7,
-      "files_recursive": 26,
-      "directories_direct": 3,
-      "directories_recursive": 3
+      "files_recursive": 50,
+      "directories_direct": 4,
+      "directories_recursive": 4
     },
     {
       "path": "docs/assets/logos",
       "files_direct": 7,
       "files_recursive": 7,
+      "directories_direct": 0,
+      "directories_recursive": 0
+    },
+    {
+      "path": "docs/assets/menu",
+      "files_direct": 24,
+      "files_recursive": 24,
       "directories_direct": 0,
       "directories_recursive": 0
     },
@@ -759,8 +862,8 @@
     },
     {
       "path": "tools",
-      "files_direct": 4,
-      "files_recursive": 4,
+      "files_direct": 3,
+      "files_recursive": 3,
       "directories_direct": 0,
       "directories_recursive": 0
     },

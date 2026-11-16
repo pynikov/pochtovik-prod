@@ -72,10 +72,11 @@ for path,(text,page) in pages.items():
             check(unquote(url.fragment) in ids,'Missing anchor '+path+' -> '+ref)
 
 readme=pages['README.md'][0]
-check(len(re.findall(r'^## ',readme,re.M))==11,'README section count')
+sections = ['overview','install','screens','architecture','structure','components','stack','data','history','docs']
+check([anchor for anchor in pages['README.md'][1].ids if anchor in sections] == sections,'Нарушен порядок разделов README')
 for anchor in ['overview','screens','architecture','structure','features','database','technologies','installation','security','development','history']:
     check('id="'+anchor+'"' in readme,'Missing section '+anchor)
-check(readme.count('href="#sections"')==11,'Return links differ from sections')
+check(readme.count('href="#sections"')==len(sections),'Return links differ from sections')
 check('2.3.0' in readme and '<Version>2.3.0</Version>' in (ROOT/'src/MailArchive.csproj').read_text(encoding='utf-8-sig'),'Product version mismatch')
 for phrase in ['Я проверил','мы решили','по исходникам можно предположить','ради зелёного статуса','аудит на 100']:
     check(phrase.lower() not in readme.lower(),'Editorial residue in README')

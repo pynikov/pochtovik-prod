@@ -1,8 +1,8 @@
 {
   "branch": "main",
   "scope": "Git tracked and non-ignored candidate files; runtime excluded",
-  "paths_sha256": "f110c112dcccf4de585f1e07f11bd7ccc8b20e2e4a314a0a33d215deaf8b9dc9",
-  "file_count": 187,
+  "paths_sha256": "6c286173ca7b2278a4e41c129e0dff1f4e7055cca75da92b8e6cd804ddecded9",
+  "file_count": 188,
   "directory_count": 16,
   "files": [
     {
@@ -82,6 +82,10 @@
       "purpose": "Индекс документации"
     },
     {
+      "path": "docs/INSTALL.md",
+      "purpose": "Установка переносимого клиента Windows, проверка запуска и обновление"
+    },
+    {
       "path": "docs/OPERATIONS.md",
       "purpose": "Установка, перенос, копии и восстановление"
     },
@@ -151,19 +155,19 @@
     },
     {
       "path": "docs/assets/menu/01-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 📌 Описание приложения"
+      "purpose": "Мобильная графическая кнопка: 📌 Обзор"
     },
     {
       "path": "docs/assets/menu/01.svg",
-      "purpose": "Графическая кнопка: 📌 Описание приложения"
+      "purpose": "Графическая кнопка: 📌 Обзор"
     },
     {
       "path": "docs/assets/menu/02-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 💻 Основные экраны"
+      "purpose": "Мобильная графическая кнопка: 💻 Экраны"
     },
     {
       "path": "docs/assets/menu/02.svg",
-      "purpose": "Графическая кнопка: 💻 Основные экраны"
+      "purpose": "Графическая кнопка: 💻 Экраны"
     },
     {
       "path": "docs/assets/menu/03-mobile.svg",
@@ -175,11 +179,11 @@
     },
     {
       "path": "docs/assets/menu/04-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 📂 Структура проекта"
+      "purpose": "Мобильная графическая кнопка: 📂 Структура"
     },
     {
       "path": "docs/assets/menu/04.svg",
-      "purpose": "Графическая кнопка: 📂 Структура проекта"
+      "purpose": "Графическая кнопка: 📂 Структура"
     },
     {
       "path": "docs/assets/menu/05-mobile.svg",
@@ -199,19 +203,19 @@
     },
     {
       "path": "docs/assets/menu/07-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 💾 Данные и связи"
+      "purpose": "Мобильная графическая кнопка: 💾 Данные"
     },
     {
       "path": "docs/assets/menu/07.svg",
-      "purpose": "Графическая кнопка: 💾 Данные и связи"
+      "purpose": "Графическая кнопка: 💾 Данные"
     },
     {
       "path": "docs/assets/menu/08-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 🛠️ Установка и обновление"
+      "purpose": "Мобильная графическая кнопка: 🛠️ Установка"
     },
     {
       "path": "docs/assets/menu/08.svg",
-      "purpose": "Графическая кнопка: 🛠️ Установка и обновление"
+      "purpose": "Графическая кнопка: 🛠️ Установка"
     },
     {
       "path": "docs/assets/menu/09-mobile.svg",
@@ -223,19 +227,19 @@
     },
     {
       "path": "docs/assets/menu/10-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 🔧 Разработка и сопровождение"
+      "purpose": "Мобильная графическая кнопка: 🔧 Компоненты"
     },
     {
       "path": "docs/assets/menu/10.svg",
-      "purpose": "Графическая кнопка: 🔧 Разработка и сопровождение"
+      "purpose": "Графическая кнопка: 🔧 Компоненты"
     },
     {
       "path": "docs/assets/menu/11-mobile.svg",
-      "purpose": "Мобильная графическая кнопка: 🕘 История изменений"
+      "purpose": "Мобильная графическая кнопка: 🕘 История"
     },
     {
       "path": "docs/assets/menu/11.svg",
-      "purpose": "Графическая кнопка: 🕘 История изменений"
+      "purpose": "Графическая кнопка: 🕘 История"
     },
     {
       "path": "docs/assets/menu/12-mobile.svg",
@@ -758,7 +762,7 @@
     {
       "path": ".",
       "files_direct": 5,
-      "files_recursive": 187,
+      "files_recursive": 188,
       "directories_direct": 7,
       "directories_recursive": 16
     },
@@ -778,8 +782,8 @@
     },
     {
       "path": "docs",
-      "files_direct": 19,
-      "files_recursive": 71,
+      "files_direct": 20,
+      "files_recursive": 72,
       "directories_direct": 2,
       "directories_recursive": 6
     },

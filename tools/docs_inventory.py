@@ -4,6 +4,7 @@ import hashlib, json, subprocess, sys, html
 
 ROOT=Path(__file__).resolve().parents[1]
 PURPOSE={
+'INSTALL.md':'Установка переносимого клиента Windows, проверка запуска и обновление',
 'windows.yml':'CI сборки Windows и изолированных почтовых сценариев',
 'check_publication.py':'Проверка секретов в Git и публикуемых файлах',
 'publication.yml':'CI проверки секретов с проверенной версией Gitleaks',

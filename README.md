@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/assets/product-mark.svg" width="112" alt="Почтовый архив — значок почты"></p>
 <h1 align="center">Почтовый архив</h1>
-<p align="center"><strong>Письма · Поиск · Вложения · Локальный архив</strong></p>
+<p align="center"><strong>Помогает пользователям Windows собирать письма из разных ящиков и искать их в локальном архиве.</strong></p>
 <p align="center"><strong>Версия 2.3.0</strong> · Почтовый клиент и архив для Windows x64</p>
-<p align="center"><a href="https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0">📦 <strong>Скачать для Windows x64</strong></a> · <a href="docs/DEVELOPMENT.md">🛠️ <strong>Собрать программу</strong></a> · <a href="docs/INDEX.md">📖 <strong>Документация</strong></a></p>
+<p align="center"><a href="https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0"><strong>📦 Скачать для Windows</strong></a> · <a href="#install"><strong>🛠️ Установка</strong></a> · <a href="#docs"><strong>📚 Документация</strong></a></p>
 
 <a id="sections"></a>
 
@@ -10,30 +10,29 @@
 
 <table align="center" width="100%">
 <tr>
-<td align="center" width="250"><a href="#overview"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/01-mobile.svg"><img src="docs/assets/menu/01.svg" width="160" alt="📌 Описание приложения"></picture></a></td>
-<td align="center" width="250"><a href="#screens"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/02-mobile.svg"><img src="docs/assets/menu/02.svg" width="160" alt="💻 Основные экраны"></picture></a></td>
-<td align="center" width="250"><a href="#architecture"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/03-mobile.svg"><img src="docs/assets/menu/03.svg" width="160" alt="🧭 Архитектура"></picture></a></td>
-<td align="center" width="250"><a href="#structure"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/04-mobile.svg"><img src="docs/assets/menu/04.svg" width="160" alt="📂 Структура проекта"></picture></a></td>
+<td align="center" width="25%"><a href="#overview"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/01-mobile.svg"><img src="docs/assets/menu/01.svg" width="160" alt="📌 Обзор"></picture></a></td>
+<td align="center" width="25%"><a href="#install"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/08-mobile.svg"><img src="docs/assets/menu/08.svg" width="160" alt="🛠️ Установка"></picture></a></td>
+<td align="center" width="25%"><a href="#screens"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/02-mobile.svg"><img src="docs/assets/menu/02.svg" width="160" alt="💻 Экраны"></picture></a></td>
+<td align="center" width="25%"><a href="#architecture"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/03-mobile.svg"><img src="docs/assets/menu/03.svg" width="160" alt="🧭 Архитектура"></picture></a></td>
 </tr>
 <tr>
-<td align="center" width="250"><a href="#features"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/05-mobile.svg"><img src="docs/assets/menu/05.svg" width="160" alt="✉️ Работа с письмами"></picture></a></td>
-<td align="center" width="250"><a href="#technologies"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/06-mobile.svg"><img src="docs/assets/menu/06.svg" width="160" alt="🧰 Технологии"></picture></a></td>
-<td align="center" width="250"><a href="#database"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/07-mobile.svg"><img src="docs/assets/menu/07.svg" width="160" alt="💾 Данные и связи"></picture></a></td>
-<td align="center" width="250"><a href="#installation"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/08-mobile.svg"><img src="docs/assets/menu/08.svg" width="160" alt="🛠️ Установка и обновление"></picture></a></td>
+<td align="center" width="25%"><a href="#structure"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/04-mobile.svg"><img src="docs/assets/menu/04.svg" width="160" alt="📂 Структура"></picture></a></td>
+<td align="center" width="25%"><a href="#components"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/10-mobile.svg"><img src="docs/assets/menu/10.svg" width="160" alt="🔧 Компоненты"></picture></a></td>
+<td align="center" width="25%"><a href="#stack"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/06-mobile.svg"><img src="docs/assets/menu/06.svg" width="160" alt="🧰 Технологии"></picture></a></td>
+<td align="center" width="25%"><a href="#data"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/07-mobile.svg"><img src="docs/assets/menu/07.svg" width="160" alt="💾 Данные"></picture></a></td>
 </tr>
 <tr>
-<td align="center" width="250"><a href="#security"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/09-mobile.svg"><img src="docs/assets/menu/09.svg" width="160" alt="🔐 Защита и сохранность"></picture></a></td>
-<td align="center" width="250"><a href="#development"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/10-mobile.svg"><img src="docs/assets/menu/10.svg" width="160" alt="🔧 Разработка и сопровождение"></picture></a></td>
-<td align="center" width="250"><a href="#history"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/11-mobile.svg"><img src="docs/assets/menu/11.svg" width="160" alt="🕘 История изменений"></picture></a></td>
-<td align="center" width="250"><a href="docs/INDEX.md"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/12-mobile.svg"><img src="docs/assets/menu/12.svg" width="160" alt="📚 Документация"></picture></a></td>
+<td align="center" width="25%"><a href="#history"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/11-mobile.svg"><img src="docs/assets/menu/11.svg" width="160" alt="🕘 История"></picture></a></td>
+<td align="center" width="25%"><a href="#docs"><picture><source media="(max-width:600px)" srcset="docs/assets/menu/12-mobile.svg"><img src="docs/assets/menu/12.svg" width="160" alt="📚 Документация"></picture></a></td>
 </tr>
 </table>
 
 ---
 
 <a id="overview"></a>
+<a id="-описание-приложения"></a>
 
-## 📌 Описание приложения
+## 📌 Обзор
 
 **Почтовый архив** сохраняет переписку на компьютере и помогает найти нужное письмо, прочитать его, сохранить вложение и ответить. Программа подходит для личной и рабочей почты: несколько ящиков доступны в одном окне, сохранённые письма можно читать без подключения к серверу.
 
@@ -50,11 +49,62 @@
 </tbody></table>
 
 Доступ определяется пользователем Windows и доступом к файлам. Для получения, отправки и внешних картинок нужна сеть; чтение сохранённых писем и поиск работают локально. [Все функции и ограничения](docs/USER_GUIDE.md).
+
+<a id="features"></a>
+
+<a id="-работа-с-письмами"></a>
+
+### Работа с письмами
+<table width="100%"><thead><tr><th align="left" width="330">Задача</th><th align="left" width="670">Действие и результат</th></tr></thead><tbody>
+<tr><td>Найти письмо</td><td>Текст, отправитель, тема, даты, вложения; точный email через контекстное меню.</td></tr>
+<tr><td>Прочитать</td><td>HTML с картинками или текст; отдельные индикаторы вложения и прочтения.</td></tr>
+<tr><td>Выбрать несколько</td><td>Чекбоксы, текущая страница либо все найденные на всех страницах.</td></tr>
+<tr><td>Отметить прочтение</td><td>Кнопки, Ctrl+Q / Ctrl+U, «Прочитать все» в текущей области.</td></tr>
+<tr><td>Разложить</td><td>Локальная папка своего ящика, избранное, теги, цвет и правила.</td></tr>
+<tr><td>Удалить локально</td><td>В «Удалённые», восстановить либо удалить навсегда после подтверждения.</td></tr>
+<tr><td>Сохранить</td><td>Вложение, EML, исходный MSG, копирование текста, аналитика CSV.</td></tr>
+<tr><td>Ответить</td><td>Новое письмо, ответ, пересылка, подпись, черновики, общий и личный справочник.</td></tr>
+</tbody></table>
+<details>
+<summary><strong>✉️ Получение и очистка IMAP</strong></summary>
+
+«Синхронизация» получает почту выбранного ящика. «Скачать и очистить всё» последовательно обрабатывает все IMAP-ящики независимо от выделения.
+
+Загрузка → сохранение → полная резервная копия → проверка → удаление подтверждённых UID → контрольная синхронизация. Нужны подтверждение и UIDPLUS. POP3 и локальные ящики не очищаются. Ошибка проверки не разрешает удаление соответствующего ящика. Отмена не возвращает уже удалённые серверные письма. [Подробный порядок](docs/USER_GUIDE.md#получение-и-очистка-сервера).
+</details>
+<details>
+<summary><strong>✉️ Отправка и ограничения</strong></summary>
+
+SMTP требует TLS 1.2+. Подтверждённая отправка сохраняется в локальных отправленных; серверная IMAP-папка автоматически не обновляется. При неизвестном результате автоматического повтора нет. OAuth2 и прямой OST-импорт не реализованы; PST требует классического Outlook. [Полный каталог команд](docs/USER_GUIDE.md).
+</details>
+
+
+<p align="right"><a href="#sections">↑ К разделам</a></p>
+
+---
+
+<a id="install"></a>
+<a id="installation"></a>
+<a id="-установка-и-перенос"></a>
+
+## 🛠️ Установка
+
+[Инструкция по установке и обновлению](docs/INSTALL.md).
+
+1. Скачайте [portable-выпуск 2.3.0 для Windows x64](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) либо [соберите из исходников](docs/DEVELOPMENT.md).
+2. Разместите его в отдельной папке с правом записи и запустите.
+3. В меню «Клиент» добавьте ящик или импортируйте письма.
+
+В [Releases](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) доступны portable ZIP, исходники и SHA256SUMS.txt. Для работы не нужны Git, SDK или Python; HTML использует Edge WebView2 Runtime. Для переноса закройте программу и скопируйте EXE и всю папку `Данные/Архив`. При обновлении заменяется только EXE, пользовательские данные сохраняются.
+
+Полные снимки перед очисткой IMAP создаются каждый раз и автоматически не удаляются. Проверяйте их размер и храните нужные копии отдельно. [Установка, перенос и безопасное восстановление](docs/OPERATIONS.md).
+
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
 
 <a id="screens"></a>
+<a id="-основные-экраны"></a>
 
 ## 💻 Основные экраны
 
@@ -81,13 +131,7 @@
 
 <p align="center"><a href="screenshots/2.3.0/compose-filled.png"><img src="screenshots/2.3.0/compose-filled.png" width="900" alt="Редактор отправки: Тестовые адресаты, без реальной отправки"></a></p>
 </details>
-<details>
-<summary><strong>💻 Аналитика с данными</strong></summary>
 
-Тестовые письма и распределение по периодам. Роль: локальный пользователь Windows.
-
-<p align="center"><a href="screenshots/2.3.0/analytics-filled.png"><img src="screenshots/2.3.0/analytics-filled.png" width="900" alt="Аналитика с данными: Тестовые письма и распределение по периодам"></a></p>
-</details>
 <details>
 <summary><strong>💻 Настройки ящика</strong></summary>
 
@@ -95,21 +139,16 @@
 
 <p align="center"><a href="screenshots/2.3.0/account.png"><img src="screenshots/2.3.0/account.png" width="900" alt="Настройки ящика: Тестовый IMAP-аккаунт, пароль скрыт"></a></p>
 </details>
-<details>
-<summary><strong>💻 Узкое окно</strong></summary>
 
-Тестовый список в окне 660 px. Роль: локальный пользователь Windows.
-
-<p align="center"><a href="screenshots/2.3.0/small-window.png"><img src="screenshots/2.3.0/small-window.png" width="900" alt="Узкое окно: Тестовый список в окне 660 px"></a></p>
-</details>
 
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
 
 <a id="architecture"></a>
+<a id="-архитектура-приложения"></a>
 
-## 🧭 Архитектура приложения
+## 🧭 Архитектура
 
 <p align="center"><a href="docs/assets/product.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/product.svg"><img src="docs/assets/product.svg" width="1000" alt="Пользователь Windows, локальные модули и внешние почтовые сервисы"></picture></a></p>
 <p align="center"><a href="docs/assets/components.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/components.svg"><img src="docs/assets/components.svg" width="1000" alt="Каталог SQLite, оригиналы, зеркала ящиков и проверенная очистка"></picture></a></p>
@@ -124,13 +163,15 @@ WinForms отвечает за основное окно и редакторы; 
 </tbody></table>
 
 [Полный состав компонентов и потоков](docs/ARCHITECTURE.md). Отдельной службы и автоматического расписания синхронизации нет.
+
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
 
 <a id="structure"></a>
+<a id="-структура-репозитория"></a>
 
-## 📂 Структура репозитория
+## 📂 Структура проекта
 
 <p align="center"><a href="docs/assets/structure.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/structure.svg"><img src="docs/assets/structure.svg" width="1000" alt="Состав ветки main: исходники, документация, снимки и инструменты проверки"></picture></a></p>
 <table width="100%"><thead><tr><th align="left" width="330">Каталог</th><th align="left" width="670">Назначение</th></tr></thead><tbody>
@@ -152,40 +193,27 @@ WinForms отвечает за основное окно и редакторы; 
 
 ---
 
-<a id="features"></a>
+<a id="components"></a>
+<a id="development"></a>
+<a id="-разработка-и-сопровождение"></a>
 
-## ✉️ Работа с письмами
+## 🔧 Компоненты
 
-<table width="100%"><thead><tr><th align="left" width="330">Задача</th><th align="left" width="670">Действие и результат</th></tr></thead><tbody>
-<tr><td>Найти письмо</td><td>Текст, отправитель, тема, даты, вложения; точный email через контекстное меню.</td></tr>
-<tr><td>Прочитать</td><td>HTML с картинками или текст; отдельные индикаторы вложения и прочтения.</td></tr>
-<tr><td>Выбрать несколько</td><td>Чекбоксы, текущая страница либо все найденные на всех страницах.</td></tr>
-<tr><td>Отметить прочтение</td><td>Кнопки, Ctrl+Q / Ctrl+U, «Прочитать все» в текущей области.</td></tr>
-<tr><td>Разложить</td><td>Локальная папка своего ящика, избранное, теги, цвет и правила.</td></tr>
-<tr><td>Удалить локально</td><td>В «Удалённые», восстановить либо удалить навсегда после подтверждения.</td></tr>
-<tr><td>Сохранить</td><td>Вложение, EML, исходный MSG, копирование текста, аналитика CSV.</td></tr>
-<tr><td>Ответить</td><td>Новое письмо, ответ, пересылка, подпись, черновики, общий и личный справочник.</td></tr>
-</tbody></table>
-<details>
-<summary><strong>✉️ Получение и очистка IMAP</strong></summary>
+Исходники: [src](src/). Сборка: `src/Собрать.ps1`, .NET 10 SDK; результат — самостоятельный Windows x64 EXE. Данные пользователя и сборочные артефакты исключены из Git.
 
-«Синхронизация» получает почту выбранного ящика. «Скачать и очистить всё» последовательно обрабатывает все IMAP-ящики независимо от выделения.
+Встроенные проверки используют отдельные тестовые архивы и локальные почтовые/HTTP-серверы. Документационные проверки сверяют ссылки, графику, реестры и состав репозитория; они не подтверждают доставку почты или состояние рабочей базы.
 
-Загрузка → сохранение → полная резервная копия → проверка → удаление подтверждённых UID → контрольная синхронизация. Нужны подтверждение и UIDPLUS. POP3 и локальные ящики не очищаются. Ошибка проверки не разрешает удаление соответствующего ящика. Отмена не возвращает уже удалённые серверные письма. [Подробный порядок](docs/USER_GUIDE.md#получение-и-очистка-сервера).
-</details>
-<details>
-<summary><strong>✉️ Отправка и ограничения</strong></summary>
-
-SMTP требует TLS 1.2+. Подтверждённая отправка сохраняется в локальных отправленных; серверная IMAP-папка автоматически не обновляется. При неизвестном результате автоматического повтора нет. OAuth2 и прямой OST-импорт не реализованы; PST требует классического Outlook. [Полный каталог команд](docs/USER_GUIDE.md).
-</details>
+[Сборка, все CLI-параметры и проверки](docs/DEVELOPMENT.md) · [Полный каталог компонентов](docs/FILE_CATALOG.md) · [GitHub Actions](.github/workflows/documentation.yml).
 
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
 
+<a id="stack"></a>
 <a id="technologies"></a>
+<a id="-технологии-разработки"></a>
 
-## 🧰 Технологии разработки
+## 🧰 Технологии
 
 <p align="center"><a href="docs/assets/technologies.svg"><img src="docs/assets/technologies.svg" width="1000" alt="C#, .NET, SQLite, Windows; Git и GitHub как средства разработки"></a></p>
 <table width="100%"><thead><tr><th align="left" width="250">Технология / компонент</th><th align="left" width="450">Версия</th><th align="left" width="300">Применение</th></tr></thead><tbody>
@@ -209,9 +237,23 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 ---
 
+<a id="data"></a>
 <a id="database"></a>
+<a id="-данные-и-связи"></a>
 
-## 💾 Данные и связи
+## 💾 Данные и хранение
+
+<a id="security"></a>
+
+<a id="-защита-и-сохранность"></a>
+
+### Защита и сохранность
+Переписка хранится локально. Переносимый формат пароля является кодированием, а не шифрованием. В «Клиент → Безопасность» можно защитить пароли Windows DPAPI; после переноса на другой компьютер их потребуется ввести заново. Это не шифрует письма и базу. Старые резервные копии сохраняют прежний формат секретов.
+
+HTML блокирует сценарии, формы, фреймы, локальные файлы и внешние CSS. Внешние картинки загружаются по HTTP/HTTPS и могут сообщить отправителю о просмотре. Локальное прочтение, перемещение и корзина не меняют сервер; отдельная очистка IMAP требует подтверждения.
+
+[Авторство и источники](docs/ASSET_SOURCES.md) · [NOTICE](NOTICE) · [Работа с копиями](docs/OPERATIONS.md).
+
 
 <p align="center"><a href="docs/assets/er.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/er.svg"><img src="docs/assets/er.svg" width="1000" alt="Основные физические и логические связи SQLite; полный состав в каталоге"></picture></a></p>
 
@@ -226,52 +268,13 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 </tbody></table>
 
 [Полный каталог таблиц и столбцов](docs/DATABASE.md) · [Общая SQL-схема](docs/schema/main.sql) · [Схема файла ящика](docs/schema/mailbox.sql). Физические FK и логические ссылки различены. Для переноса нужен весь архив, а не одна база.
-<p align="right"><a href="#sections">↑ К разделам</a></p>
 
----
-
-<a id="installation"></a>
-
-## 🛠️ Установка и перенос
-
-1. Скачайте [portable-выпуск 2.3.0 для Windows x64](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) либо [соберите из исходников](docs/DEVELOPMENT.md).
-2. Разместите его в отдельной папке с правом записи и запустите.
-3. В меню «Клиент» добавьте ящик или импортируйте письма.
-
-В [Releases](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) доступны portable ZIP, исходники и SHA256SUMS.txt. Для работы не нужны Git, SDK или Python; HTML использует Edge WebView2 Runtime. Для переноса закройте программу и скопируйте EXE и всю папку `Данные/Архив`. При обновлении заменяется только EXE, пользовательские данные сохраняются.
-
-Полные снимки перед очисткой IMAP создаются каждый раз и автоматически не удаляются. Проверяйте их размер и храните нужные копии отдельно. [Установка, перенос и безопасное восстановление](docs/OPERATIONS.md).
-<p align="right"><a href="#sections">↑ К разделам</a></p>
-
----
-
-<a id="security"></a>
-
-## 🔐 Защита и сохранность
-
-Переписка хранится локально. Переносимый формат пароля является кодированием, а не шифрованием. В «Клиент → Безопасность» можно защитить пароли Windows DPAPI; после переноса на другой компьютер их потребуется ввести заново. Это не шифрует письма и базу. Старые резервные копии сохраняют прежний формат секретов.
-
-HTML блокирует сценарии, формы, фреймы, локальные файлы и внешние CSS. Внешние картинки загружаются по HTTP/HTTPS и могут сообщить отправителю о просмотре. Локальное прочтение, перемещение и корзина не меняют сервер; отдельная очистка IMAP требует подтверждения.
-
-[Авторство и источники](docs/ASSET_SOURCES.md) · [NOTICE](NOTICE) · [Работа с копиями](docs/OPERATIONS.md).
-<p align="right"><a href="#sections">↑ К разделам</a></p>
-
----
-
-<a id="development"></a>
-
-## 🔧 Разработка и сопровождение
-
-Исходники: [src](src/). Сборка: `src/Собрать.ps1`, .NET 10 SDK; результат — самостоятельный Windows x64 EXE. Данные пользователя и сборочные артефакты исключены из Git.
-
-Встроенные проверки используют отдельные тестовые архивы и локальные почтовые/HTTP-серверы. Документационные проверки сверяют ссылки, графику, реестры и состав репозитория; они не подтверждают доставку почты или состояние рабочей базы.
-
-[Сборка, все CLI-параметры и проверки](docs/DEVELOPMENT.md) · [Полный каталог компонентов](docs/FILE_CATALOG.md) · [GitHub Actions](.github/workflows/documentation.yml).
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
 
 <a id="history"></a>
+<a id="-история-изменений"></a>
 
 ## 🕘 История изменений
 
@@ -283,9 +286,18 @@ HTML блокирует сценарии, формы, фреймы, локаль
 </tbody></table>
 
 [Полная сохранённая история функций и редакций документации](docs/CHANGELOG.md).
+
 <p align="right"><a href="#sections">↑ К разделам</a></p>
 
 ---
+
+<a id="docs"></a>
+
+## 📚 Документация
+
+[Оглавление руководств](docs/INDEX.md)
+
+<p align="right"><a href="#sections">↑ К разделам</a></p>
 
 <!-- wdsr-attribution:start -->
 

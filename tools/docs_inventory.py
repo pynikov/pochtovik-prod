@@ -82,41 +82,32 @@ def describe(path):
     if path.startswith('docs/') and p.stem in titles:return titles[p.stem]+(' · машинный реестр' if p.suffix=='.json' else '')
     raise ValueError('No file description: '+path)
 def format_tables(markup):
-    def soft_break(text):
-        # Переносы не меняют текст при копировании команд и идентификаторов.
-        if re.fullmatch(r"[\s\d.,+%−/-]+", text):
-            return text
-        text = re.sub(r"(?<=[/→])(?!\s)(?=\w)|(?<=[_.:;,–-])(?=[^\W\d_])|(?<=[a-z])(?=[A-Z])", "<wbr>", text)
-        def split_word(match):
-            word = match[0]
-            if word.isdigit():
-                return word
-            parts = []
-            while len(word) > 8:
-                stops = [i for i in range(4, 7) if word[i - 1].lower() in "аеёиоуыэюяaeiou"]
-                stop = stops[-1] if stops else 5
-                parts.append(word[:stop])
-                word = word[stop:]
-            return "<wbr>".join(parts + [word])
-        return re.sub(r"[А-Яа-яЁёA-Za-z0-9]{9,}", split_word, text)
+    from html import escape, unescape
+    from urllib.parse import unquote
 
     def cell_content(markup):
-        parts = re.split(r"(<[^>]+>|&(?:#[xX]?[0-9a-fA-F]+|\w+);)", markup.replace("<wbr>", ""))
-        verbatim = False
-        code = False
-        for i, part in enumerate(parts):
-            if i % 2:
-                if re.match(r"<(?:pre|kbd)\b", part):
-                    verbatim = True
-                elif part in ("</pre>", "</kbd>"):
-                    verbatim = False
-                elif re.match(r"<code\b", part):
-                    code = True
-                elif part == "</code>":
-                    code = False
-            elif not verbatim and not (code and re.search(r"\s", part.strip())):
-                parts[i] = soft_break(part)
-        return "".join(parts)
+        markup = markup.replace("<wbr>", "")
+        def shorten(match):
+            attrs, label = match.groups()
+            href = re.search(r' href="([^"]+)"', attrs)
+            if not href:
+                return match[0]
+            target = unquote(unescape(href[1]))
+            saved = re.search(r' title="([^"]+)"', attrs)
+            value = unescape(saved[1]) if saved else unescape(re.sub(r"<[^>]+>", "", label))
+            if ("/" in value or re.search(r"[._-]", value)) and len(value) > 12 and target.split("#")[0].rstrip("/").endswith(value.rstrip("/")):
+                tail = value.rstrip("/").split("/")[-1]
+            elif "#L" in target and re.fullmatch(r"[A-Za-z][\w.]+", value) and len(value) > 14:
+                tail = value.split(".")[-1]
+            else:
+                return match[0]
+            words = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", tail).replace("_", " ").replace("-", " ")
+            if words.count('.') >= 2:
+                stem, suffix = words.rsplit('.', 1)
+                words = stem.replace('.', ' › ') + '.' + suffix
+            attrs = re.sub(r' title="[^"]*"', '', attrs)
+            return '<a'+attrs+' title="'+escape(value, quote=True)+'">'+escape(words)+'</a>'
+        return re.sub(r"<a\b([^>]*)>(.*?)</a>", shorten, markup, flags=re.S)
 
     def table(match):
         source = match[0]
@@ -139,7 +130,6 @@ def format_tables(markup):
 
     return re.sub(r"<table\b[^>]*>(?:(?!<table\b).)*?</table>", table, markup, flags=re.S)
 
-
 def table(headers,rows):
     widths = [330, 670] if len(headers) == 2 else [250, 250, 500]
     heading = ''.join(f'<th width="{width}" align="left">{label}</th>' for width, label in zip(widths, headers))
@@ -161,7 +151,7 @@ def content():
         entries.append(dict(path=d,files_direct=sum(str(PurePosixPath(f).parent)==d for f in paths),files_recursive=sum(f.startswith(prefix) for f in paths),directories_direct=sum(str(PurePosixPath(p).parent)==d for p in dirs),directories_recursive=sum(p.startswith(prefix) and p!=d for p in dirs)))
     payload=dict(branch='main',scope='Git tracked and non-ignored candidate files; runtime excluded',paths_sha256=path_hash,file_count=len(paths),directory_count=len(dirs),files=[dict(path=f,purpose=describe(f)) for f in paths],directories=entries)
     structure='# Структура репозитория\n\n[Индекс](INDEX.md) · [Каждый файл и назначение](FILE_CATALOG.md)\n\n'+f'Ветка `main`: **{len(paths)} файлов, {len(dirs)} каталогов**, корень отдельно. Состав определяется путями Git, а не размером рабочей папки. Идентификатор дерева путей: `{path_hash}`. Сам Git-коммит меняется после обновления реестра; этот идентификатор позволяет сверить состав без самоссылки на ещё не созданный коммит.\n\nРабочие базы, письма, настройки пользователя, секреты, `bin`, `obj`, EXE и результаты тестов исключены. В таблице «Прямо» — только непосредственные элементы; «Всего» — все вложенные элементы. Корень — строка реестра, а не дополнительный каталог.\n\n'
-    structure+=table(['Каталог','Файлов прямо / всего','Каталогов прямо / всего'],[[f'<code>{html.escape(e["path"])}</code>',f'{e["files_direct"]} / {e["files_recursive"]}',f'{e["directories_direct"]} / {e["directories_recursive"]}'] for e in entries])
+    structure+=table(['Каталог','Файлы / всего','Папки / всего'],[[f'<code>{html.escape(e["path"])}</code>',f'{e["files_direct"]} / {e["files_recursive"]}',f'{e["directories_direct"]} / {e["directories_recursive"]}'] for e in entries])
     catalog='# Назначение всех файлов\n\n[Индекс](INDEX.md) · [Каталоги и количества](STRUCTURE.md)\n\n'+f'{len(paths)} файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.\n\n'
     catalog+=table(['Путь','Назначение'],[[f'<a href="../{html.escape(f)}"><code>{html.escape(f)}</code></a>',html.escape(describe(f))] for f in paths])
     checks={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in paths if (f=='NOTICE' or f.endswith(('.md','.sql')) or f.startswith('docs/') and f.endswith('.json')) and f not in {'docs/DOCUMENTS.json','docs/REPOSITORY_INVENTORY.json','docs/STRUCTURE.md','docs/FILE_CATALOG.md'}}

@@ -54,6 +54,15 @@ internal static class CleanupTests
             {
                 var id=store.SaveAccount(new(0,"Cleanup test","IMAP","localhost",port,"SSL/TLS","test",Account.Protect("test")));var folder=store.FolderId(id,"INBOX");using(var stream=new MemoryStream(original))await store.AddStream(id,folder,"imap:42:1",stream,stop.Token);
                 var service=new ServerCleanupService((_,_,_,_)=>true);bool rejected=false;int removed=0;try{removed=await service.RunAsync(store,store.Accounts().Single(),new Progress<JobProgress>(),stop.Token);}catch(InvalidOperationException)when(mismatch){rejected=true;}
+                var backupRoot=Path.Combine(Directory.GetParent(store.Root)!.FullName,"Резервные копии");
+                Check(!Directory.Exists(backupRoot),"Download and cleanup creates no backup directory");
+                if(!mismatch)
+                {
+                    var copy=service.CreateBackup(store,new Progress<JobProgress>(),stop.Token);
+                    using var restored=new ArchiveStore(Path.Combine(copy,"Архив"));
+                    Check(restored.SourceKeys(folder).SetEquals(store.SourceKeys(folder)),"Manual backup retains saved messages");
+                    Check(File.Exists(MailboxFiles.FilePath(restored,id)),"Manual backup includes mailbox file");
+                }
                 if(mismatch){Check(rejected,"Different server content blocks deletion");Check(writes.Count==0&&present.Count==2,"Mismatch never sends STORE/EXPUNGE");}
                 else{Check(removed==1,"Only saved UID is removed");Check(present.SetEquals([2u]),"Unarchived server message remains");Check(writes.All(s=>!s.Split(' ')[2].Contains('2')),"Deletion commands do not target a new UID");Check(store.SourceKeys(folder).Contains("imap:42:1"),"Saved local message survives cleanup and resync");Check(store.SourceKeys(folder).Contains("imap:42:2"),"Resync downloads new mail without deleting it");}
             }

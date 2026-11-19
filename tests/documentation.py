@@ -77,7 +77,7 @@ check([anchor for anchor in pages['README.md'][1].ids if anchor in sections] == 
 for anchor in ['overview','screens','architecture','structure','features','database','technologies','installation','security','development','history']:
     check('id="'+anchor+'"' in readme,'Missing section '+anchor)
 check(readme.count('href="#sections"')==len(sections),'Return links differ from sections')
-check('2.3.0' in readme and '<Version>2.3.0</Version>' in (ROOT/'src/MailArchive.csproj').read_text(encoding='utf-8-sig'),'Product version mismatch')
+check('2.3.1' in readme and '<Version>2.3.1</Version>' in (ROOT/'src/MailArchive.csproj').read_text(encoding='utf-8-sig'),'Product version mismatch')
 for phrase in ['Я проверил','мы решили','по исходникам можно предположить','ради зелёного статуса','аудит на 100']:
     check(phrase.lower() not in readme.lower(),'Editorial residue in README')
 for marker in ['<!-- wdsr-attribution:start -->','5043091883','504301001','1255000092995','Пыников Дмитрий Дмитриевич','href="NOTICE"']:

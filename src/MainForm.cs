@@ -271,12 +271,12 @@ public sealed partial class MainForm :AppForm
         await Job((p,ct)=>chooser.Mode=="pst"?new ImportService(store).Pst(account.Id,paths[0],p,ct):Task.FromResult(new ImportService(store).Files(account.Id,paths,true,p,ct)));
     }
     Task Job(Func<IProgress<JobProgress>,CancellationToken,Task<JobResult>> run)=>RunJob(run,null);
-    async Task RunJob(Func<IProgress<JobProgress>,CancellationToken,Task<JobResult>> run,Func<JobResult,string>? describe)
+    async Task RunJob(Func<IProgress<JobProgress>,CancellationToken,Task<JobResult>> run,Func<JobResult,string>? describe,bool refreshMailboxes=true)
     {
         if(operation!=null)return;operation=new();var ct=operation.Token;syncButton.Enabled=importButton.Enabled=addButton.Enabled=editButton.Enabled=deleteAfterSync.Enabled=false;cancelButton.Visible=true;progressBar.Visible=true;paging.Width=500;progressTimer.Start();
         var p=new Progress<JobProgress>(value=>pendingProgress=value);
         string summary;
-        try{var result=await Task.Run(()=>run(p,ct),ct);await Task.Run(()=>MailboxFiles.RefreshAll(store,ct,p),ct);summary=describe?.Invoke(result)??$"Готово: новых {result.Added:N0}, уже в архиве {result.Skipped:N0}, ошибок {result.Errors:N0}.";if(result.Errors>0)summary+=" Подробности: Архив\\operations.log";}
+        try{var result=await Task.Run(()=>run(p,ct),ct);if(refreshMailboxes)await Task.Run(()=>MailboxFiles.RefreshAll(store,ct,p),ct);summary=describe?.Invoke(result)??$"Готово: новых {result.Added:N0}, уже в архиве {result.Skipped:N0}, ошибок {result.Errors:N0}.";if(result.Errors>0)summary+=" Подробности: Архив\\operations.log";}
         catch(OperationCanceledException){summary="Остановлено. Сохранённые письма остались в архиве; загрузку можно продолжить.";}
         catch(Exception ex){summary="Операция прервана: "+ex.Message;store.Log(summary);dialogs.Message(this,summary);}
         finally{operation.Dispose();operation=null;progressTimer.Stop();pendingProgress=null;progressBar.Visible=false;paging.Width=340;cancelButton.Visible=false;syncButton.Enabled=importButton.Enabled=addButton.Enabled=editButton.Enabled=deleteAfterSync.Enabled=true;}

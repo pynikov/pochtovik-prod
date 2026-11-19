@@ -51,14 +51,14 @@ internal sealed class AllMailboxCleanup
             catch(OperationCanceledException) when(ct.IsCancellationRequested)
             {
                 report.Cancelled=true;
-                report.Mailboxes.Add(new(account.Name,saved?.Added??0,saved?.Skipped??0,0,deleting?"Остановлено во время очистки. Часть сохранённых писем могла быть удалена с сервера; подробности в журнале резервной копии.":"Остановлено до очистки. Сервер не очищался."));
+                report.Mailboxes.Add(new(account.Name,saved?.Added??0,saved?.Skipped??0,0,deleting?"Остановлено во время очистки. Часть сохранённых писем могла быть удалена с сервера; подробности в журнале архива.":"Остановлено до очистки. Сервер не очищался."));
                 store.Log($"Все ящики · {account.Name}: {report.Mailboxes[^1].Error}");throw;
             }
             catch(Exception ex)
             {
                 var error=ex.Message;
                 try{if(account.Password.Length>0)error=error.Replace(account.Password,"[скрыто]",StringComparison.Ordinal);}catch{}
-                error+=(deleting?" Очистка остановлена; часть писем могла быть удалена. Подробности в журнале резервной копии.":" Удаление с сервера не запускалось.");
+                error+=(deleting?" Очистка остановлена; часть писем могла быть удалена. Подробности в журнале архива.":" Удаление с сервера не запускалось.");
                 report.Mailboxes.Add(new(account.Name,saved?.Added??0,saved?.Skipped??0,0,error));
                 store.Log($"Все ящики · {account.Name}: {error}");
             }

@@ -4,7 +4,7 @@
     <UseWindowsForms>true</UseWindowsForms><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode><AssemblyName>MailArchive</AssemblyName>
     <ApplicationIcon>Assets\mailbox.ico</ApplicationIcon><Product>Почтовый архив</Product><Title>Почтовый архив</Title><Description>Личный почтовый клиент и архив</Description>
-    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion><ApplicationManifest>app.manifest</ApplicationManifest><Version>2.3.0</Version>
+    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion><ApplicationManifest>app.manifest</ApplicationManifest><Version>2.3.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />

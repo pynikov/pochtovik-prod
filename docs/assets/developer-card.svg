@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 216" role="img" aria-labelledby="title">
+  <title id="title">Пыников Дмитрий Дмитриевич — разработчик проекта. Личный сайт pynikov.ru</title>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="798" height="214" rx="18"/></clipPath>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d7e2f5"/>
+    </pattern>
+    <linearGradient id="cobalt" x2="1" y2="1">
+      <stop stop-color="#4777ff"/><stop offset="1" stop-color="#2346bc"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="798" height="214" rx="18" fill="white" stroke="#dce2ee"/>
+  <g clip-path="url(#frame)">
+    <rect x="548" y="1" width="251" height="214" fill="url(#dots)"/>
+    <g fill="none" stroke="#a8bdf5" stroke-width="1.2" transform="translate(677 106) rotate(-28)">
+      <ellipse rx="111" ry="47"/>
+      <ellipse rx="111" ry="47" transform="rotate(60)"/>
+      <ellipse rx="111" ry="47" transform="rotate(120)"/>
+      <circle cx="111" cy="0" r="4" fill="#3155d9" stroke="white"/>
+      <circle cx="-55.5" cy="96.1" r="4" fill="#3155d9" stroke="white"/>
+    </g>
+    <g transform="translate(642 71)">
+      <rect width="70" height="70" rx="17" fill="url(#cobalt)"/>
+      <path d="m25 23-13 12 13 12m20-24 13 12-13 12m-6-30-8 36" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <path d="M34 38h23" stroke="#3155d9" stroke-width="3"/>
+    <text x="69" y="44" font-size="17" fill="#465773">Разработчик проекта</text>
+    <text x="31" y="102" font-size="52" font-weight="700" fill="#162441">Пыников</text>
+    <text x="34" y="139" font-size="29" fill="#263955">Дмитрий Дмитриевич</text>
+    <text x="34" y="187" font-size="22" font-weight="600" fill="#284dca">pynikov.ru</text>
+    <path d="m150 185 10-10m-9 0h9v9" fill="none" stroke="#284dca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

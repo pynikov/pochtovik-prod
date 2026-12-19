@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/assets/product-mark.svg" width="112" alt="Почтовый архив — значок почты"></p>
 <h1 align="center">Почтовый архив</h1>
 <p align="center"><strong>Помогает пользователям Windows собирать письма из разных ящиков и искать их в локальном архиве.</strong></p>
-<p align="center"><strong>Версия 2.3.0</strong> · Почтовый клиент и архив для Windows x64</p>
-<p align="center"><a href="https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0"><strong>📦 Скачать для Windows</strong></a> · <a href="#install"><strong>🛠️ Установка</strong></a> · <a href="#docs"><strong>📚 Документация</strong></a></p>
+<p align="center"><strong>Версия 2.3.2</strong> · Почтовый клиент и архив для Windows x64</p>
+<p align="center"><a href="https://github.com/pynikov/pochtovik-prod/releases/latest"><strong>📦 Скачать для Windows</strong></a> · <a href="#install"><strong>🛠️ Установка</strong></a> · <a href="#docs"><strong>📚 Документация</strong></a></p>
 
 <a id="sections"></a>
 
@@ -91,11 +91,11 @@ SMTP требует TLS 1.2+. Подтверждённая отправка со
 
 [Инструкция по установке и обновлению](docs/INSTALL.md).
 
-1. Скачайте [portable-выпуск 2.3.0 для Windows x64](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) либо [соберите из исходников](docs/DEVELOPMENT.md).
+1. Скачайте [portable-выпуск 2.3.2 для Windows x64](https://github.com/pynikov/pochtovik-prod/releases/latest) либо [соберите из исходников](docs/DEVELOPMENT.md).
 2. Разместите его в отдельной папке с правом записи и запустите.
 3. В меню «Клиент» добавьте ящик или импортируйте письма.
 
-В [Releases](https://github.com/pynikov/pochtovik-prod/releases/tag/v2.3.0) доступны portable ZIP, исходники и SHA256SUMS.txt. Для работы не нужны Git, SDK или Python; HTML использует Edge WebView2 Runtime. Для переноса закройте программу и скопируйте EXE и всю папку `Данные/Архив`. При обновлении заменяется только EXE, пользовательские данные сохраняются.
+В [Releases](https://github.com/pynikov/pochtovik-prod/releases/latest) доступны portable ZIP, исходники и SHA256SUMS.txt. Для работы не нужны Git, SDK или Python; HTML использует Edge WebView2 Runtime. Для переноса закройте программу и скопируйте EXE и всю папку `Данные/Архив`. При обновлении заменяется только EXE, пользовательские данные сохраняются.
 
 Полные снимки перед очисткой IMAP создаются каждый раз и автоматически не удаляются. Проверяйте их размер и храните нужные копии отдельно. [Установка, перенос и безопасное восстановление](docs/OPERATIONS.md).
 
@@ -293,8 +293,8 @@ HTML блокирует сценарии, формы, фреймы, локаль
 По версии выпуска можно найти изменения в импорте, поиске, отправке и резервном копировании писем.
 
 <table width="100%"><thead><tr><th width="250" align="left">Версия</th><th width="250" align="left">Дата</th><th width="500" align="left">Изменения</th></tr></thead><tbody>
-<tr><td align="right" valign="top" width="25%">2.3.1</td><td align="right" valign="top" width="25%">19.11.2026</td><td align="left" valign="top" width="50%">При скачивании с очисткой одного или всех IMAP-ящиков программа проверяет локальные оригиналы. Полная копия всех ящиков создаётся только кнопкой «Резервная копия» и сохраняется в <code>Данные/Резервные копии</code>.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.3.2</td><td align="right" valign="top" width="25%">19.12.2026</td><td align="left" valign="top" width="50%">После временной ошибки IMAP программа подключается заново и пропускает уже сохранённые письма. Журнал показывает номер попытки и число новых писем.</td></tr>
+<tr><td align="right" valign="top" width="25%">2.3.1</td><td align="right" valign="top" width="25%">19.11.2026</td><td align="left" valign="top" width="50%">При скачивании с очисткой одного или всех IMAP-ящиков программа проверяет локальные оригиналы. Полная копия всех ящиков создаётся только кнопкой «Резервная копия» и сохраняется в <code>Данные/Резервные копии</code>.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.3.0</td><td align="right" valign="top" width="25%">15.11.2026</td><td align="left" valign="top" width="50%">HTML-кар&shy;тинки и стили, входя&shy;щие всех ящиков, счёт&shy;чики непро&shy;читан&shy;ных и исправ&shy;ления списка / импорта.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.2.0</td><td align="left" valign="top" width="25%">Не зафик&shy;сиро&shy;вана</td><td align="left" valign="top" width="50%">После&shy;дова&shy;тельное скачи&shy;вание и прове&shy;ренная очистка всех IMAP-ящиков.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.1.0</td><td align="left" valign="top" width="25%">Не зафик&shy;сиро&shy;вана</td><td align="left" valign="top" width="50%">Единые заго&shy;ловки, значок и улуч&shy;шения редакторов.</td></tr>

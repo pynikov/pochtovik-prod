@@ -77,7 +77,7 @@ check([anchor for anchor in pages['README.md'][1].ids if anchor in sections] == 
 for anchor in ['overview','screens','architecture','structure','features','database','technologies','installation','security','development','history']:
     check('id="'+anchor+'"' in readme,'Missing section '+anchor)
 check(readme.count('href="#sections"')==len(sections),'Return links differ from sections')
-check('2.3.1' in readme and '<Version>2.3.1</Version>' in (ROOT/'src/MailArchive.csproj').read_text(encoding='utf-8-sig'),'Product version mismatch')
+check('2.3.2' in readme and '<Version>2.3.2</Version>' in (ROOT/'src/MailArchive.csproj').read_text(encoding='utf-8-sig'),'Product version mismatch')
 for phrase in ['Я проверил','мы решили','по исходникам можно предположить','ради зелёного статуса','аудит на 100']:
     check(phrase.lower() not in readme.lower(),'Editorial residue in README')
 for marker in ['<!-- wdsr-attribution:start -->','5043091883','504301001','1255000092995','Пыников Дмитрий Дмитриевич','href="NOTICE"']:
@@ -98,7 +98,7 @@ for path in paths:
 for name in ['workflow','product','components','structure','er']:
     check(f'docs/assets/{name}.svg' in paths and f'docs/assets/mobile/{name}.svg' in paths,'Missing responsive diagram '+name)
     check('srcset="docs/assets/mobile/'+name+'.svg"' in readme,'Missing portrait source '+name)
-structure=(ROOT/'docs/assets/structure.svg').read_text();check(f"{inventory['file_count']} файлов · {inventory['directory_count']} каталогов" in structure,'Diagram inventory count stale')
+structure=(ROOT/'docs/assets/structure.svg').read_text();check(f"Всего файлов — {inventory['file_count']} · {inventory['directory_count']} каталогов" in structure,'Diagram inventory count stale')
 
 shots=json.loads((ROOT/'docs/SCREENSHOTS.json').read_text())
 check(len(shots)==19,'Screen catalog count')

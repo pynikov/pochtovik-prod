@@ -8,14 +8,46 @@ namespace MailArchive;
 
 public sealed class SyncService(ArchiveStore store, System.Net.Security.RemoteCertificateValidationCallback? testCertificateValidator = null,int idleTimeoutMilliseconds=45000,int maxAttempts=3)
 {
+    // A server can return a tagged NO even when the connection is still open.
+    internal static bool IsTransient(Exception ex) =>
+        ex is TimeoutException or IOException or System.Net.Sockets.SocketException
+            or ImapProtocolException or ServiceNotConnectedException ||
+        ex is ImapCommandException && ex.Message.Contains("problems with connection", StringComparison.OrdinalIgnoreCase);
+
     public async Task<JobResult> Run(Account account,IProgress<JobProgress> progress,CancellationToken ct)
     {
-        long Count(){using var db=store.Open();using var cmd=db.CreateCommand();cmd.CommandText="SELECT COUNT(*) FROM messages WHERE account_id=$a";cmd.Parameters.AddWithValue("$a",account.Id);return (long)cmd.ExecuteScalar()!;}
-        var before=Count();for(int attempt=1;;attempt++)
+        long Count()
         {
-            try{var result=await RunOnce(account,progress,ct,attempt>1);var added=(int)Math.Max(0,Count()-before);return new(added,Math.Max(0,result.Skipped-Math.Max(0,added-result.Added)),result.Errors);}
-            catch(Exception ex) when(!ct.IsCancellationRequested&&attempt<maxAttempts&&ex is TimeoutException or IOException or System.Net.Sockets.SocketException)
-            {store.Log($"Повтор подключения {attempt}/{maxAttempts}: {ex.GetType().Name}");progress.Report(new($"Нет ответа сервера. Повтор подключения {attempt+1}/{maxAttempts}…"));await Task.Delay(1000,ct);}
+            using var db=store.Open(); using var cmd=db.CreateCommand();
+            cmd.CommandText="SELECT COUNT(*) FROM messages WHERE account_id=$a";
+            cmd.Parameters.AddWithValue("$a",account.Id);
+            return (long)cmd.ExecuteScalar()!;
+        }
+        var before=Count();
+        var checkpoint=before;
+        int failures=0;
+        for(int attempt=1;;attempt++)
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                var result=await RunOnce(account,progress,ct,failures>0);
+                var added=(int)Math.Max(0,Count()-before);
+                return new(added,Math.Max(0,result.Skipped-Math.Max(0,added-result.Added)),result.Errors);
+            }
+            catch(Exception ex) when(!ct.IsCancellationRequested && IsTransient(ex))
+            {
+                var current=Count();
+                if(account.Protocol=="IMAP" && current>checkpoint) failures=0;
+                checkpoint=current;
+                failures++;
+                int limit=account.Protocol=="IMAP"?100:maxAttempts;
+                store.Log($"{account.Protocol}, ящик {account.Id}, попытка {attempt}: {ex.GetType().Name}, новых {current-before}, сбой {failures}/{maxAttempts}.");
+                if(failures>=maxAttempts || attempt>=limit) throw;
+                int delay=Math.Min(15,failures*2);
+                progress.Report(new($"Соединение прервано. Сохранено новых писем: {current-before:N0}. Повтор через {delay} с…"));
+                await Task.Delay(TimeSpan.FromSeconds(delay),ct);
+            }
         }
     }
     async Task<JobResult> RunOnce(Account account,IProgress<JobProgress> progress,CancellationToken ct,bool singleMode)
@@ -78,7 +110,7 @@ public sealed class SyncService(ArchiveStore store, System.Net.Security.RemoteCe
                     var known=store.SourceKeys(folderId); var uids=await Net("Список писем: "+folder.FullName,t=>folder.SearchAsync(SearchQuery.All,t)); var prefix=$"imap:{folder.UidValidity}:";
                     var missing=uids.Where(uid=>!known.Contains(prefix+uid.Id)).ToList(); skipped+=uids.Count-missing.Count; var done=uids.Count-missing.Count;
                     progress.Report(new($"{folder.FullName}: новых для загрузки {missing.Count:N0}",done,uids.Count));
-                    foreach(var chunk in missing.Chunk(singleMode||missing.Count<=10?1:50))
+                    foreach(var chunk in missing.Chunk(missing.Count<=10?1:singleMode?10:25))
                     {
                         ct.ThrowIfCancellationRequested();
                         var received=new HashSet<uint>();
@@ -93,6 +125,11 @@ public sealed class SyncService(ArchiveStore store, System.Net.Security.RemoteCe
                     await NetVoid("Закрытие папки",t=>folder.CloseAsync(false,t));
                 }
                 catch(OperationCanceledException) { throw; }
+                catch(Exception ex) when(IsTransient(ex))
+                {
+                    store.Log($"IMAP, папка {folder.FullName}: {ex.GetType().Name}. Загрузка прервана.");
+                    throw;
+                }
                 catch(Exception ex) when(client.IsConnected) { errors++; store.Log($"Папка {folder.FullName}: {ex.Message}"); }
             }
             await NetVoid("Завершение IMAP",t=>client.DisconnectAsync(true,t));

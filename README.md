@@ -264,7 +264,7 @@ WinForms отвечает за основное окно и редакторы; 
 
 HTML блокирует сценарии, формы, фреймы, локальные файлы и внешние CSS. Внешние картинки загружаются по HTTP/HTTPS и могут сообщить отправителю о просмотре. Локальное прочтение, перемещение и корзина не меняют сервер; отдельная очистка IMAP требует подтверждения.
 
-[Авторство и источники](docs/ASSET_SOURCES.md) · [NOTICE](NOTICE) · [Работа с копиями](docs/OPERATIONS.md).
+[Авторство и источники](docs/ASSET_SOURCES.md) · <a href="NOTICE">NOTICE</a> · [Работа с копиями](docs/OPERATIONS.md).
 
 
 <p align="center"><a href="docs/assets/er.svg"><picture><source media="(max-width:600px)" srcset="docs/assets/mobile/er.svg"><img src="docs/assets/er.svg" width="1000" alt="Основные физические и логические связи SQLite; полный состав в каталоге"></picture></a></p>
@@ -294,6 +294,7 @@ HTML блокирует сценарии, формы, фреймы, локаль
 
 <table width="100%"><thead><tr><th width="250" align="left">Версия</th><th width="250" align="left">Дата</th><th width="500" align="left">Изменения</th></tr></thead><tbody>
 <tr><td align="right" valign="top" width="25%">2.3.1</td><td align="right" valign="top" width="25%">19.11.2026</td><td align="left" valign="top" width="50%">При скачивании с очисткой одного или всех IMAP-ящиков программа проверяет локальные оригиналы. Полная копия всех ящиков создаётся только кнопкой «Резервная копия» и сохраняется в <code>Данные/Резервные копии</code>.</td></tr>
+<tr><td align="right" valign="top" width="25%">2.3.2</td><td align="right" valign="top" width="25%">19.12.2026</td><td align="left" valign="top" width="50%">После временной ошибки IMAP программа подключается заново и пропускает уже сохранённые письма. Журнал показывает номер попытки и число новых писем.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.3.0</td><td align="right" valign="top" width="25%">15.11.2026</td><td align="left" valign="top" width="50%">HTML-кар&shy;тинки и стили, входя&shy;щие всех ящиков, счёт&shy;чики непро&shy;читан&shy;ных и исправ&shy;ления списка / импорта.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.2.0</td><td align="left" valign="top" width="25%">Не зафик&shy;сиро&shy;вана</td><td align="left" valign="top" width="50%">После&shy;дова&shy;тельное скачи&shy;вание и прове&shy;ренная очистка всех IMAP-ящиков.</td></tr>
 <tr><td align="right" valign="top" width="25%">2.1.0</td><td align="left" valign="top" width="25%">Не зафик&shy;сиро&shy;вана</td><td align="left" valign="top" width="50%">Единые заго&shy;ловки, значок и улуч&shy;шения редакторов.</td></tr>

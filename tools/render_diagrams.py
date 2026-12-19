@@ -47,7 +47,7 @@ def svg(name,title,items,mobile):
 def main():
     designs=dict(DESIGNS)
     inventory=json.loads((ROOT/'docs/REPOSITORY_INVENTORY.json').read_text(encoding='utf-8'))
-    designs['structure']=('Дерево исходников и документации',[(f"{inventory['file_count']} файлов · {inventory['directory_count']} каталогов",'Ветка main; корень считается отдельно'),('src/','Программа · тесты · знак · сборка'),('docs/ и screenshots/','Инструкции · схемы · оригиналы экранов'),('tools/ · tests/ · .github/','Генераторы и проверки документации')])
+    designs['structure']=('Дерево исходников и документации',[(f"Всего файлов — {inventory['file_count']} · {inventory['directory_count']} каталогов",'Ветка main; корень считается отдельно'),('src/','Программа · тесты · знак · сборка'),('docs/ и screenshots/','Инструкции · схемы · оригиналы экранов'),('tools/ · tests/ · .github/','Генераторы и проверки документации')])
     for name,(title,items) in designs.items():
         for mobile in [False,True]:
             path=ROOT/'docs/assets'/('mobile' if mobile else '')/(name+'.svg');path.parent.mkdir(parents=True,exist_ok=True);path.write_text(svg(name,title,items,mobile),encoding='utf-8',newline='\n')

@@ -1,8 +1,8 @@
 {
   "branch": "main",
   "scope": "Git tracked and non-ignored candidate files; runtime excluded",
-  "paths_sha256": "cdba1689b9d8a32278a877ad5e2dedeef9553f1521a2c681ee87373cd8807b0a",
-  "file_count": 189,
+  "paths_sha256": "b1dc0f39a409e4cf31946773663540ca353d0e245a08ebbe7b182b8d11bd05fe",
+  "file_count": 191,
   "directory_count": 16,
   "files": [
     {
@@ -28,6 +28,10 @@
     {
       "path": ".gitignore",
       "purpose": "Исключения писем, баз, секретов и результатов сборки"
+    },
+    {
+      "path": "LICENSE",
+      "purpose": "Условия использования и распространения программы"
     },
     {
       "path": "NOTICE",
@@ -120,6 +124,10 @@
     {
       "path": "docs/assets/components.svg",
       "purpose": "Обзорная SVG-графика: components"
+    },
+    {
+      "path": "docs/assets/developer-card.svg",
+      "purpose": "Обзорная SVG-графика: developer-card"
     },
     {
       "path": "docs/assets/er.svg",
@@ -765,8 +773,8 @@
   "directories": [
     {
       "path": ".",
-      "files_direct": 5,
-      "files_recursive": 189,
+      "files_direct": 6,
+      "files_recursive": 191,
       "directories_direct": 7,
       "directories_recursive": 16
     },
@@ -787,14 +795,14 @@
     {
       "path": "docs",
       "files_direct": 20,
-      "files_recursive": 73,
+      "files_recursive": 74,
       "directories_direct": 2,
       "directories_recursive": 6
     },
     {
       "path": "docs/assets",
-      "files_direct": 8,
-      "files_recursive": 51,
+      "files_direct": 9,
+      "files_recursive": 52,
       "directories_direct": 4,
       "directories_recursive": 4
     },

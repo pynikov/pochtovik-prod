@@ -2,7 +2,7 @@
 
 [Индекс](INDEX.md) · [Каталоги и количества](STRUCTURE.md)
 
-189 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
+191 файлов ветки `main`; пути относятся к тому же дереву, что [REPOSITORY_INVENTORY.json](REPOSITORY_INVENTORY.json). Полный перечень не включает runtime-данные.
 
 <table width="100%"><thead><tr><th width="330" align="left">Путь</th><th width="670" align="left">Назначение</th></tr></thead><tbody>
 <tr><td align="left" valign="top" width="33%"><a href="../.editorconfig" title=".editorconfig">.editorconfig</a></td><td align="left" valign="top" width="67%">Единые кодировка, окончания строк и пробелы</td></tr>
@@ -11,6 +11,7 @@
 <tr><td align="left" valign="top" width="33%"><a href="../.github/workflows/publication.yml" title=".github/workflows/publication.yml">publication.yml</a></td><td align="left" valign="top" width="67%">CI проверки секретов с проверенной версией Gitleaks</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../.github/workflows/windows.yml" title=".github/workflows/windows.yml">windows.yml</a></td><td align="left" valign="top" width="67%">CI сборки Windows и изолированных почтовых сценариев</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../.gitignore"><code>.gitignore</code></a></td><td align="left" valign="top" width="67%">Исключения писем, баз, секретов и результатов сборки</td></tr>
+<tr><td align="left" valign="top" width="33%"><a href="../LICENSE"><code>LICENSE</code></a></td><td align="left" valign="top" width="67%">Условия использования и распространения программы</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../NOTICE"><code>NOTICE</code></a></td><td align="left" valign="top" width="67%">Единые сведения WDSR о правообладателе и разработчике</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../README.md"><code>README.md</code></a></td><td align="left" valign="top" width="67%">Главный обзор продукта, экранов, возможностей и навигация</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../docs/ARCHITECTURE.md" title="docs/ARCHITECTURE.md">ARCHITECTURE.md</a></td><td align="left" valign="top" width="67%">Компоненты, сетевые потоки и фоновые задачи</td></tr>
@@ -34,6 +35,7 @@
 <tr><td align="left" valign="top" width="33%"><a href="../docs/UI_MAP.md" title="docs/UI_MAP.md">UI MAP.md</a></td><td align="left" valign="top" width="67%">Карта окон, состояний и непокрытых сценариев</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../docs/USER_GUIDE.md" title="docs/USER_GUIDE.md">USER GUIDE.md</a></td><td align="left" valign="top" width="67%">Полный каталог пользовательских функций</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../docs/assets/components.svg" title="docs/assets/components.svg">components.svg</a></td><td align="left" valign="top" width="67%">Обзорная SVG-графика: components</td></tr>
+<tr><td align="left" valign="top" width="33%"><a href="../docs/assets/developer-card.svg" title="docs/assets/developer-card.svg">developer card.svg</a></td><td align="left" valign="top" width="67%">Обзорная SVG-графика: developer-card</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../docs/assets/er.svg" title="docs/assets/er.svg">er.svg</a></td><td align="left" valign="top" width="67%">Обзорная SVG-графика: er</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../docs/assets/logos/LICENSE.txt" title="docs/assets/logos/LICENSE.txt">LICENSE.txt</a></td><td align="left" valign="top" width="67%">Локальный оригинал Devicon / лицензионное уведомление</td></tr>
 <tr><td align="left" valign="top" width="33%"><a href="../docs/assets/logos/csharp-original.svg" title="docs/assets/logos/csharp-original.svg">csharp original.svg</a></td><td align="left" valign="top" width="67%">Локальный оригинал Devicon / лицензионное уведомление</td></tr>

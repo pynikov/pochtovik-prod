@@ -23,7 +23,7 @@ internal static class ProtocolTests
             using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(45));
             var server=Task.Run(async()=>
             {
-                for(int connection=0;connection<(protocol=="IMAP"?3:2);connection++)
+                for(int connection=0;connection<(protocol=="IMAP"?4:2);connection++)
                 {
                     using var socket=await listener.AcceptTcpClientAsync(timeout.Token);using var tls=new SslStream(socket.GetStream(),false);await tls.AuthenticateAsServerAsync(new SslServerAuthenticationOptions{ServerCertificate=certificate,EnabledSslProtocols=SslProtocols.Tls12},timeout.Token);
                     using var reader=new StreamReader(tls,Encoding.ASCII,false,1024,true);
@@ -63,6 +63,11 @@ internal static class ProtocolTests
                             else if(upper.StartsWith("UID FETCH"))
                             {
                                 if(connection==0){await reader.ReadLineAsync(timeout.Token);break;}
+                                if(connection==1 && log.Count(x=>x.Contains("UID FETCH"))==3)
+                                {
+                                    await Send($"{tag} NO problems with connection");
+                                    continue;
+                                }
                                 await Send($"* 1 FETCH (UID 1 BODY[] {{{wire.Length}}}");await tls.WriteAsync(wire,timeout.Token);await Send(")");await Send($"{tag} OK fetch");
                             }
                             else if(upper.StartsWith("LOGOUT")){await Send($"* BYE\r\n{tag} OK logout");break;}
@@ -78,11 +83,12 @@ internal static class ProtocolTests
                 // Учебный сервер слушает IPv4; DNS и перебор IPv6 не участвуют в проверке протокола.
                 var id=store.SaveAccount(new(0,"Fixture "+protocol,protocol,"127.0.0.1",port,"SSL/TLS","test",Account.Protect("fixture-password")));var account=store.Accounts().Single(a=>a.Id==id);
                 // Ограничения простоя отдельно проверяет NetworkTests; TLS на CI получает время на инициализацию.
-                var sync=new SyncService(store,(_,_,_,_)=>true,idleTimeoutMilliseconds:5000);var p=new Progress<JobProgress>();
+                var sync=new SyncService(store,(_,_,_,_)=>true,idleTimeoutMilliseconds:5000,maxAttempts:2);var p=new Progress<JobProgress>();
                 var first=await sync.Run(account,p,timeout.Token);var second=await sync.Run(account,p,timeout.Token);await server;
                 assert(first.Added==(protocol=="IMAP"?2:1)&&first.Errors==0,protocol+": TLS-подключение и загрузка писем");
                 assert(second.Added==0&&second.Skipped==(protocol=="IMAP"?2:1),protocol+": повторная синхронизация пропускает сохранённые UID");
                 assert(!log.Any(s=>s.StartsWith("DELE",StringComparison.OrdinalIgnoreCase)||s.Contains(" STORE ",StringComparison.OrdinalIgnoreCase)||s.Contains(" SELECT ",StringComparison.OrdinalIgnoreCase)||s.Contains("EXPUNGE",StringComparison.OrdinalIgnoreCase)),protocol+": нет удаления или изменения писем на сервере");
+                if(protocol=="IMAP")assert(log.Count(x=>x.Contains("UID FETCH"))==4,"IMAP: после тайм-аута и NO повторяется только недополученное письмо");
                 if(protocol=="IMAP")assert(store.Folders().Any(f=>f.AccountId==id&&f.Path=="Projects/2026"),"IMAP: структура вложенных папок");
             }
             finally{timeout.Cancel();listener.Stop();if(server.IsFaulted)log.Add("SERVER ERROR: "+server.Exception);await File.WriteAllLinesAsync(Path.Combine(store.Root,protocol+"-test-wire.log"),log.Select(s=>s.Contains("LOGIN",StringComparison.OrdinalIgnoreCase)||s.StartsWith("PASS",StringComparison.OrdinalIgnoreCase)?"[authentication redacted]":s));}
